@@ -6,10 +6,10 @@ Présentation des **3 personas**, de leurs cartes d'empathie et de leurs parcour
 
 ## 1. Le persona
 
-### Persona 1 — Robert
+### Persona 1 — ROBERT
 | Critère | Détails |
 | :--- | :--- |
-| **Qui ?** | **Robert**, 19 ans — Étudiant |
+| **Qui ?** | **ROBERT**, 19 ans — Étudiant |
 | **Contexte** | **10h45**, depuis **l'école** *(créneau 10h00–11h00)*. |
 | **Objectif** | Commander un **rougaille saucisse**. |
 | **Frustration** | Veut récupérer sa commande **dans la minute** pour manger vite. |
@@ -26,10 +26,10 @@ Présentation des **3 personas**, de leurs cartes d'empathie et de leurs parcour
 | **Numérique** | À l'aise ; **préfère le mobile**. |
 | **Phrase type** | *« Est-ce qu'il est possible de commander dès 08h00 ? »* |
 
-### Persona 3 — Jacarandas
+### Persona 3 — JACARANDAS
 | Critère | Détails |
 | :--- | :--- |
-| **Qui ?** | **Jacarandas**, 24 ans — Professeur |
+| **Qui ?** | **JACARNDAS**, 24 ans — Professeur |
 | **Contexte** | **12h00**, depuis **l'école** *(service du midi)*. |
 | **Objectif** | Commander un **riz brède, poisson capitaine frit** *(spécial poisson)*. |
 | **Frustration** | N'a pas commandé à temps ailleurs ; doit **absolument trouver un repas au poisson**. |
@@ -40,7 +40,7 @@ Présentation des **3 personas**, de leurs cartes d'empathie et de leurs parcour
 
 ## 2. Carte d'empathie
 
-### Robert (19 ans, étudiant)
+### ROBERT (19 ans, étudiant)
 | **Pense** *(avant d'arriver)* | **Voit** *(en arrivant au Snack Traiteur)* |
 | :--- | :--- |
 | « Je dois manger vite avant la reprise des cours. Le rougaille saucisse est-il encore disponible ? » | Le **QR code** sur place, les 3 à 4 caris du jour et M. PAYET occupé par le rush du midi. |
@@ -54,7 +54,7 @@ Présentation des **3 personas**, de leurs cartes d'empathie et de leurs parcour
 | **Dit** *(ce qu'il veut absolument)* | **Fait** *(pour l'obtenir)* |
 | *« Est-ce qu'il est possible de commander dès 08h00 ? »*<br>Veut anticiper tôt et se rabat sur un **riz frit au poulet caramélisé**. | Ouvre le site sur **mobile** à **11h20** depuis son travail pour voir ce qui reste et commander. |
 
-### Jacarandas (24 ans, professeur)
+### JACARANDAS (24 ans, professeur)
 | **Pense** *(avant d'arriver)* | **Voit** *(en arrivant au Snack Traiteur)* |
 | :--- | :--- |
 | « Il est déjà midi et je n'ai pas pu commander ailleurs. Reste-t-il du poisson chez M. PAYET ? » | Le rush du midi (~200 repas), le QR code et la disponibilité des plats dont le **spécial poisson**. |
@@ -72,7 +72,7 @@ Présentation des **3 personas**, de leurs cartes d'empathie et de leurs parcour
 4. **Validation** : M. PAYET reçoit la notification sur **téléphone** et valide.
 5. **Retrait** : récupération rapide au snack avant **14h00** *(puis passage en « Indisponible » en un clic s'il n'y a plus de barquettes)*.
 
-### Parcours 1 — Robert (10h45, mobile)
+### Parcours 1 — ROBERT (10h45, mobile)
 | Étape | Action | Outil | Point clé |
 | :--- | :--- | :--- | :--- |
 | **1. Besoin** | A faim à l'école à **10h45**. | Mobile | Veut éviter la queue. |
@@ -90,7 +90,7 @@ Présentation des **3 personas**, de leurs cartes d'empathie et de leurs parcour
 | **4. Commande** | Commande selon l'ouverture après 11h00. | Site / validation gérant | Remplace l'appel téléphonique. |
 | **5. Retrait** | Passe chercher sa barquette au snack. | Comptoir du snack | Solution rapide malgré l'heure. |
 
-### Parcours 3 — Jacarandas (12h00, tablette)
+### Parcours 3 — JACARANDAS (12h00, tablette)
 | Étape | Action | Outil | Point clé |
 | :--- | :--- | :--- | :--- |
 | **1. Besoin** | **12h00** à l'école ; trop tard ailleurs. | Tablette | Doit trouver un **repas au poisson**. |
