@@ -1,3 +1,15 @@
 Snack traiteu_questions.docx
 *.docx
 01-cadrage_questionnaire.md
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.env.local
+.env.example
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.env*
