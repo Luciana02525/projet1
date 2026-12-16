@@ -1,3 +1,8 @@
+/**
+ * Couche d'accès aux données PostgreSQL (requêtes SQL paramétrées `$1`, `$2`, ...).
+ * Toutes les opérations passent par `ensureDbReady()` et utilisent des transactions
+ * pour les écritures multi-tables (plats + allergènes, commandes + lignes).
+ */
 import { ensureDbReady } from "@/lib/db";
 import type { Allergene, Commande, CommandeLigne, Plat, StatutCommande } from "@/types/snack";
 
@@ -13,6 +18,7 @@ interface PlatRow {
   allergenes: Allergene[] | null;
 }
 
+/** Normalise une ligne SQL `plats` en objet `Plat` typé. */
 function mapPlatRow(row: PlatRow): Plat {
   return {
     id: row.id,
@@ -27,6 +33,7 @@ function mapPlatRow(row: PlatRow): Plat {
   };
 }
 
+/** Liste l'ensemble des allergènes disponibles par ordre alphabétique. */
 export async function listAllergenes(): Promise<Allergene[]> {
   const pool = await ensureDbReady();
   const { rows } = await pool.query<Allergene>(
@@ -35,6 +42,7 @@ export async function listAllergenes(): Promise<Allergene[]> {
   return rows;
 }
 
+/** Ajoute un nouvel allergène (ou retourne l'existant en cas de doublon de nom). */
 export async function createAllergene(nom: string): Promise<Allergene> {
   const clean = nom.trim();
   const pool = await ensureDbReady();
@@ -47,6 +55,10 @@ export async function createAllergene(nom: string): Promise<Allergene> {
   return rows[0];
 }
 
+/**
+ * Retourne les plats avec leurs allergènes agrégés en JSON.
+ * @param options.onlyActive Si `true`, filtre uniquement les plats visibles sur la carte client (`actif = TRUE`).
+ */
 export async function listPlats(options?: { onlyActive?: boolean }): Promise<Plat[]> {
   const pool = await ensureDbReady();
   const whereClause = options?.onlyActive ? "WHERE p.actif = TRUE" : "";
@@ -77,6 +89,7 @@ export async function listPlats(options?: { onlyActive?: boolean }): Promise<Pla
   return rows.map(mapPlatRow);
 }
 
+/** Retourne un plat complet par son identifiant, ou `null` s'il n'existe pas. */
 export async function getPlatById(id: number): Promise<Plat | null> {
   const pool = await ensureDbReady();
   const { rows } = await pool.query<PlatRow>(
@@ -108,6 +121,7 @@ export async function getPlatById(id: number): Promise<Plat | null> {
   return rows[0] ? mapPlatRow(rows[0]) : null;
 }
 
+/** Données nécessaires à la création ou mise à jour d'une fiche repas. */
 export interface UpsertPlatInput {
   nom: string;
   prix_cents: number;
@@ -118,6 +132,7 @@ export interface UpsertPlatInput {
   disponible?: boolean;
 }
 
+/** Crée une fiche repas et ses associations d'allergènes dans une transaction SQL. */
 export async function createPlat(input: UpsertPlatInput): Promise<Plat> {
   const pool = await ensureDbReady();
   const client = await pool.connect();
@@ -155,6 +170,7 @@ export async function createPlat(input: UpsertPlatInput): Promise<Plat> {
   }
 }
 
+/** Met à jour les champs et allergènes d'une fiche repas existante. */
 export async function updatePlat(id: number, input: UpsertPlatInput): Promise<Plat | null> {
   const pool = await ensureDbReady();
   const client = await pool.connect();
@@ -187,6 +203,7 @@ export async function updatePlat(id: number, input: UpsertPlatInput): Promise<Pl
   }
 }
 
+/** Bascule rapidement `actif` (visible client) ou `disponible` (reste des barquettes). */
 export async function patchPlatFlags(
   id: number,
   flags: { actif?: boolean; disponible?: boolean },
@@ -212,6 +229,10 @@ export async function patchPlatFlags(
   return getPlatById(id);
 }
 
+/**
+ * Enregistre une commande client et ses lignes dans une transaction.
+ * Recalcule systématiquement le total depuis les prix en base et rejette tout plat inactif/indisponible.
+ */
 export async function createCommande(input: {
   nom_client: string;
   telephone_client: string;
@@ -313,6 +334,7 @@ export async function createCommande(input: {
   }
 }
 
+/** Liste les commandes gérant en affichant d'abord celles `en_attente`, puis les plus récentes. */
 export async function listCommandes(): Promise<Commande[]> {
   const pool = await ensureDbReady();
   const { rows } = await pool.query<{
@@ -364,6 +386,7 @@ export async function listCommandes(): Promise<Commande[]> {
   }));
 }
 
+/** Compte le nombre de commandes en attente de validation pour le badge de navigation gérant. */
 export async function countPendingCommandes(): Promise<number> {
   const pool = await ensureDbReady();
   const { rows } = await pool.query<{ count: string }>(
@@ -372,6 +395,7 @@ export async function countPendingCommandes(): Promise<number> {
   return Number(rows[0]?.count ?? 0);
 }
 
+/** Met à jour le statut d'une commande (`en_attente` ou `validee`). */
 export async function updateCommandeStatut(
   id: number,
   statut: StatutCommande,

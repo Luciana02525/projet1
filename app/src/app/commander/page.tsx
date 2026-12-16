@@ -7,6 +7,10 @@ import { OrderForm } from "@/components/OrderForm";
 import { clearCart, loadCart, saveCart } from "@/lib/cart-storage";
 import type { PanierItem } from "@/types/snack";
 
+/**
+ * Page de finalisation du panier (`/commander` — vue 2 Mobile & Tablette).
+ * Lit le panier conservé dans `localStorage` et affiche le formulaire de commande.
+ */
 export default function CommanderPage() {
   const [items, setItems] = useState<PanierItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
@@ -37,6 +41,7 @@ export default function CommanderPage() {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      {/* --- En-tête navigation retour --- */}
       <header className="bg-slate-900 text-white shadow-sm">
         <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-4">
           <Link
@@ -52,6 +57,7 @@ export default function CommanderPage() {
         </div>
       </header>
 
+      {/* --- Formulaire de finalisation et lien de retour si panier vide --- */}
       <main className="mx-auto max-w-xl px-4 py-6">
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           <OrderForm

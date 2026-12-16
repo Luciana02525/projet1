@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { createCommande } from "@/lib/queries";
 
+/**
+ * POST `/api/commandes` — Enregistre une nouvelle commande client après validation
+ * du nom, du téléphone (8 à 15 chiffres), du consentement RGPD et des quantités.
+ */
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
@@ -11,6 +15,7 @@ export async function POST(request: Request) {
     const consentement_rgpd = body.consentement_rgpd === true;
     const rawItems = Array.isArray(body.items) ? body.items : [];
 
+    // Validation des coordonnées client et de l'accord RGPD
     if (!nom_client || nom_client.length > 120) {
       return NextResponse.json(
         { error: "Veuillez saisir votre nom / prénom." },
@@ -31,6 +36,7 @@ export async function POST(request: Request) {
       );
     }
 
+    // Filtrage strict des lignes du panier (entiers positifs, max 50 barquettes par ligne)
     const items = rawItems
       .map((entry) => {
         if (!entry || typeof entry !== "object") return null;

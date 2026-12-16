@@ -12,6 +12,10 @@ interface PlatFormProps {
   initialAllergenes: Allergene[];
 }
 
+/**
+ * Formulaire de création et modification d'une fiche repas (vue 4A).
+ * Permet la prise de photo compressée, l'ajout d'allergènes à la volée et l'annulation.
+ */
 export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
   const router = useRouter();
   const isEdit = Boolean(initialPlat);
@@ -123,6 +127,7 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-10">
+      {/* --- En-tête formulaire fiche repas (vue 4A) --- */}
       <header className="bg-slate-900 text-white shadow-sm">
         <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-4">
           <Link
@@ -290,7 +295,7 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
                   type="button"
                   disabled={addingAllergene || !newAllergeneNom.trim()}
                   onClick={handleAddAllergene}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold text-white hover:bg-slate-900 disabled:bg-slate-300"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold text-white hover:bg-slate-900 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Ajouter

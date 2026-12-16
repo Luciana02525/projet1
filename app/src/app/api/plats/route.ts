@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { listPlats } from "@/lib/queries";
 
+/** GET `/api/plats` — Retourne les plats actifs visibles sur le menu client. */
 export async function GET() {
   try {
     const plats = await listPlats({ onlyActive: true });

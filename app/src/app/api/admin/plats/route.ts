@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireAdminApi, validatePlatPayload } from "@/lib/api-helpers";
 import { createPlat, listPlats } from "@/lib/queries";
 
+/** GET `/api/admin/plats` — Retourne tous les plats (actifs et inactifs) pour le gérant. */
 export async function GET() {
   const denied = await requireAdminApi();
   if (denied) return denied;
@@ -10,6 +11,7 @@ export async function GET() {
   return NextResponse.json({ plats });
 }
 
+/** POST `/api/admin/plats` — Crée une nouvelle fiche repas après validation serveur. */
 export async function POST(request: Request) {
   const denied = await requireAdminApi();
   if (denied) return denied;

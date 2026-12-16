@@ -9,9 +9,14 @@ interface AdminHeaderProps {
   pendingCount: number;
 }
 
+/**
+ * En-tête et navigation commune de l'espace gérant (vues 4 et 5).
+ * Affiche le raccourci vers la vitrine, le bouton de déconnexion et les onglets Mes Plats / Commandes.
+ */
 export function AdminHeader({ activeTab, pendingCount }: AdminHeaderProps) {
   const router = useRouter();
 
+  /** Déconnecte la session gérant puis renvoie vers la page de login. */
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
     router.push("/admin/login");
@@ -20,6 +25,7 @@ export function AdminHeader({ activeTab, pendingCount }: AdminHeaderProps) {
 
   return (
     <>
+      {/* --- En-tête gérant --- */}
       <header className="bg-slate-900 text-white shadow-sm">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-4">
           <h1 className="text-base font-bold sm:text-lg">
@@ -45,7 +51,8 @@ export function AdminHeader({ activeTab, pendingCount }: AdminHeaderProps) {
         </div>
       </header>
 
-      <nav className="mx-auto mt-4 grid max-w-3xl grid-cols-2 gap-2 px-4">
+      {/* --- Onglets de navigation Mes Plats / Commandes --- */}
+      <nav aria-label="Navigation gérant" className="mx-auto mt-4 grid max-w-3xl grid-cols-2 gap-2 px-4">
         <Link
           href="/admin"
           className={`rounded-lg py-2.5 text-center text-sm font-bold transition ${

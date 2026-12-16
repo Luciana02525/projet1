@@ -13,6 +13,10 @@ interface ClientMenuProps {
   initialPlats: Plat[];
 }
 
+/**
+ * Menu public du snack traiteur (responsive : Mobile 1A, Tablette 1B, PC 1C).
+ * Gère le panier local dans `localStorage` sans rechargement de page.
+ */
 export function ClientMenu({ initialPlats }: ClientMenuProps) {
   const [items, setItems] = useState<PanierItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
@@ -70,7 +74,7 @@ export function ClientMenu({ initialPlats }: ClientMenuProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
-      {/* Header (1A Mobile / 1B Tablette / 1C PC) */}
+      {/* --- En-tête client (Mobile 1A / Tablette 1B / PC 1C) --- */}
       <header className="bg-slate-900 text-white shadow-sm">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div>
@@ -88,7 +92,7 @@ export function ClientMenu({ initialPlats }: ClientMenuProps) {
         </div>
       </header>
 
-      {/* Contenu principal */}
+      {/* --- Liste des plats du jour et panier latéral PC --- */}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-5 sm:px-6 lg:pb-12">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900 sm:text-lg">
@@ -163,7 +167,7 @@ export function ClientMenu({ initialPlats }: ClientMenuProps) {
         </div>
       </main>
 
-      {/* Lien discret bas de page pour M. PAYET (1A, 1B, 1C) */}
+      {/* --- Pied de page avec accès discret gérant --- */}
       <footer className="pb-24 pt-2 text-center lg:border-t lg:border-slate-200 lg:bg-slate-100 lg:py-4">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
           <span className="text-[11px] text-slate-400">
@@ -178,7 +182,7 @@ export function ClientMenu({ initialPlats }: ClientMenuProps) {
         </div>
       </footer>
 
-      {/* Barre panier fixe Mobile & Tablette (1A & 1B) */}
+      {/* --- Barre panier fixe en bas d'écran (Mobile 1A & Tablette 1B) --- */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-800 bg-slate-900 px-4 py-3 text-white shadow-lg lg:hidden">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">

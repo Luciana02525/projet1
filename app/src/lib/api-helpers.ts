@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import type { UpsertPlatInput } from "@/lib/queries";
 
+/**
+ * Garde d'authentification pour toutes les routes `/api/admin/**`.
+ * @returns Une réponse HTTP 401 si non authentifié, sinon `null`.
+ */
 export async function requireAdminApi() {
   const session = await getAdminSession();
   if (!session) {
@@ -10,12 +14,17 @@ export async function requireAdminApi() {
   return null;
 }
 
+/** Convertit un segment d'URL en entier positif strict (> 0), ou `null` si invalide. */
 export function parsePositiveInt(raw: string): number | null {
   const num = Number(raw);
   if (!Number.isInteger(num) || num <= 0) return null;
   return num;
 }
 
+/**
+ * Valide et normalise les données d'une fiche repas avant création ou mise à jour.
+ * Convertit le prix saisi en euros vers des centimes entiers (`prix_cents`).
+ */
 export function validatePlatPayload(body: unknown): {
   data?: UpsertPlatInput;
   error?: string;
@@ -39,6 +48,7 @@ export function validatePlatPayload(body: unknown): {
     typeof obj.description === "string" ? obj.description.trim() : "";
   const description = descriptionRaw.length > 0 ? descriptionRaw : null;
 
+  // Limite de taille pour éviter de saturer la base lorsque la photo est envoyée en Data URL
   const photoRaw = typeof obj.photo_url === "string" ? obj.photo_url.trim() : "";
   if (photoRaw.length > 500_000) {
     return { error: "La photo est trop volumineuse." };

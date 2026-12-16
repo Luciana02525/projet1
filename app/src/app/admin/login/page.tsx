@@ -5,6 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Lock } from "lucide-react";
 
+/**
+ * Page de connexion réservée à M. PAYET (`/admin/login` — vue 3).
+ * Accessible depuis le lien discret en bas du menu client.
+ */
 export default function AdminLoginPage() {
   const router = useRouter();
   const [identifiant, setIdentifiant] = useState("");
@@ -38,6 +42,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      {/* --- En-tête espace gérant --- */}
       <header className="bg-slate-900 text-white">
         <div className="mx-auto flex max-w-md items-center justify-between px-4 py-4">
           <h1 className="text-base font-bold">Espace Gérant — M. PAYET</h1>
@@ -51,6 +56,7 @@ export default function AdminLoginPage() {
         </div>
       </header>
 
+      {/* --- Carte formulaire de connexion --- */}
       <main className="mx-auto max-w-md px-4 py-10">
         <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="mb-5 flex items-center gap-2.5">

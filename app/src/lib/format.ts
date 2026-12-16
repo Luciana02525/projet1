@@ -1,5 +1,6 @@
 import type { PanierItem } from "@/types/snack";
 
+/** Formate un montant en centimes vers un prix lisible en euros (`8,50 €`). */
 export function formatEuro(cents: number): string {
   return (cents / 100).toLocaleString("fr-FR", {
     minimumFractionDigits: 2,
@@ -7,6 +8,7 @@ export function formatEuro(cents: number): string {
   }) + " €";
 }
 
+/** Formate un horodatage ISO en heure locale de La Réunion (`10h45`). */
 export function formatHeure(isoDate: string): string {
   try {
     return new Intl.DateTimeFormat("fr-FR", {
@@ -21,6 +23,10 @@ export function formatHeure(isoDate: string): string {
   }
 }
 
+/**
+ * Construit le lien `wa.me` pré-rempli avec le récapitulatif de la commande validée
+ * afin que le client puisse l'envoyer sur WhatsApp en un clic.
+ */
 export function buildWhatsAppUrl(params: {
   commandeId: number;
   nomClient: string;

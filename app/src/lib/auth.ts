@@ -1,19 +1,34 @@
+/**
+ * Gestion de l'authentification gérant (hachage scrypt + cookie HttpOnly signé HMAC-SHA256).
+ * Garantit qu'aucune session non signée ou expirée ne puisse accéder à `/admin` ou `/api/admin/**`.
+ */
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 
+/** Nom du cookie HttpOnly portant la session signée du gérant. */
 const COOKIE_NAME = "snack_payet_session";
-const SESSION_MAX_AGE_SEC = 60 * 60 * 12; // 12 heures
+/** Durée de validité d'une session gérant : 12 heures (service complet du jour). */
+const SESSION_MAX_AGE_SEC = 60 * 60 * 12;
 
+/** Récupère le secret HMAC utilisé pour signer les jetons de session. */
 function getSessionSecret(): string {
   return process.env.SESSION_SECRET || "dev-session-secret-a-changer-en-prod";
 }
 
+/**
+ * Hache un mot de passe en clair avec `scrypt` et un sel aléatoire de 16 octets.
+ * @returns Chaîne au format `selHex:hashHex`.
+ */
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
   const hash = crypto.scryptSync(password, salt, 64).toString("hex");
   return `${salt}:${hash}`;
 }
 
+/**
+ * Vérifie un mot de passe par rapport au hash stocké en base en temps constant (`timingSafeEqual`)
+ * pour éviter les attaques par canal auxiliaire.
+ */
 export function verifyPassword(password: string, storedHash: string): boolean {
   const [salt, keyHex] = storedHash.split(":");
   if (!salt || !keyHex) return false;
@@ -29,6 +44,7 @@ interface SessionPayload {
   exp: number;
 }
 
+/** Signe le payload base64url avec HMAC-SHA256. */
 function signPayload(payloadB64: string): string {
   return crypto
     .createHmac("sha256", getSessionSecret())
@@ -36,6 +52,7 @@ function signPayload(payloadB64: string): string {
     .digest("base64url");
 }
 
+/** Génère un jeton de session gérant autonome (`payloadB64.signature`). */
 export function createSessionToken(userId: number, identifiant: string): string {
   const payload: SessionPayload = {
     userId,
@@ -47,6 +64,7 @@ export function createSessionToken(userId: number, identifiant: string): string 
   return `${payloadB64}.${sig}`;
 }
 
+/** Valide la signature HMAC et la date d'expiration du jeton de session. */
 export function verifySessionToken(token: string | undefined): SessionPayload | null {
   if (!token) return null;
   const parts = token.split(".");
@@ -71,12 +89,14 @@ export function verifySessionToken(token: string | undefined): SessionPayload | 
   }
 }
 
+/** Lit et vérifie la session gérant active depuis les cookies de la requête Next.js. */
 export async function getAdminSession(): Promise<SessionPayload | null> {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;
   return verifySessionToken(token);
 }
 
+/** Dépose le cookie de session gérant (HttpOnly, SameSite Lax, Secure en production). */
 export async function setAdminSessionCookie(userId: number, identifiant: string): Promise<void> {
   const store = await cookies();
   const token = createSessionToken(userId, identifiant);
@@ -89,6 +109,7 @@ export async function setAdminSessionCookie(userId: number, identifiant: string)
   });
 }
 
+/** Supprime le cookie de session lors de la déconnexion du gérant. */
 export async function clearAdminSessionCookie(): Promise<void> {
   const store = await cookies();
   store.delete(COOKIE_NAME);

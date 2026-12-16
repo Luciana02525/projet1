@@ -10,6 +10,10 @@ interface PlatCardProps {
   dimmed?: boolean;
 }
 
+/**
+ * Carte plat partagée entre le menu client (`1A/1B/1C`) et l'écran gérant (`4`).
+ * Affiche la photo, le nom, le prix, les allergènes et les actions contextuelles passées en prop.
+ */
 export function PlatCard({ plat, headerRight, actions, dimmed = false }: PlatCardProps) {
   const isMuted = dimmed || !plat.disponible || !plat.actif;
 
@@ -21,6 +25,7 @@ export function PlatCard({ plat, headerRight, actions, dimmed = false }: PlatCar
           : "border-slate-200 bg-white hover:border-amber-300"
       }`}
     >
+      {/* --- Corps de la fiche repas (Photo + Infos + Allergènes) --- */}
       <div className="flex gap-3.5">
         <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
           {plat.photo_url ? (
@@ -67,6 +72,7 @@ export function PlatCard({ plat, headerRight, actions, dimmed = false }: PlatCar
             <p className="mt-1 line-clamp-2 text-xs text-slate-500">{plat.description}</p>
           )}
 
+          {/* --- Liste des badges allergènes --- */}
           <div className="mt-2 flex flex-wrap gap-1">
             {plat.allergenes.length > 0 ? (
               plat.allergenes.map((alg) => (
@@ -86,6 +92,7 @@ export function PlatCard({ plat, headerRight, actions, dimmed = false }: PlatCar
         </div>
       </div>
 
+      {/* --- Zone des boutons d'action (Commander ou contrôles gérant) --- */}
       <div className="mt-3.5 space-y-2">{actions}</div>
     </article>
   );

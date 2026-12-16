@@ -1,7 +1,23 @@
+/* ==========================================================================
+   Feuille de styles globale — Snack Traiteur M. PAYET
+   ========================================================================== */
+
 @import "tailwindcss";
 
+/* --- Base typographique et palette par défaut --- */
+:root {
+  --surface-page: #f8fafc;
+  --ink-primary: #0f172a;
+}
+
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* --- Accessibilité : contour clavier bien visible sur les éléments interactifs --- */
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid #b45309;
+  outline-offset: 2px;
 }

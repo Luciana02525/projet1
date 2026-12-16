@@ -5,6 +5,10 @@ import { countPendingCommandes, listPlats } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
+/**
+ * Page principale de gestion des plats gérant (`/admin` — vue 4).
+ * Protégée par session HttpOnly : redirige vers `/admin/login` sinon.
+ */
 export default async function AdminPage() {
   const session = await getAdminSession();
   if (!session) {

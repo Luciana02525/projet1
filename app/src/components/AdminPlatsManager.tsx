@@ -12,6 +12,10 @@ interface AdminPlatsManagerProps {
   pendingCount: number;
 }
 
+/**
+ * Tableau de gestion des fiches repas du gérant (vue 4).
+ * Permet d'ajouter/modifier un plat et de basculer `actif` ou `disponible` en un clic.
+ */
 export function AdminPlatsManager({
   initialPlats,
   pendingCount,
@@ -20,6 +24,7 @@ export function AdminPlatsManager({
   const [busyId, setBusyId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  /** Met à jour un drapeau booléen (`actif` ou `disponible`) sans recharger la page. */
   async function toggleFlag(
     plat: Plat,
     field: "actif" | "disponible",
@@ -52,6 +57,7 @@ export function AdminPlatsManager({
     <div className="min-h-screen bg-slate-50 pb-10">
       <AdminHeader activeTab="plats" pendingCount={pendingCount} />
 
+      {/* --- Bouton création + Liste des plats gérant --- */}
       <main className="mx-auto max-w-3xl px-4 pt-4">
         <Link
           href="/admin/plats/nouveau"
@@ -95,13 +101,14 @@ export function AdminPlatsManager({
                         type="button"
                         disabled={isBusy}
                         onClick={() => toggleFlag(plat, "actif")}
-                        className={`flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition ${
+                        className={`flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
                           plat.actif
                             ? "bg-slate-800 text-white hover:bg-slate-900"
                             : "border border-slate-300 bg-slate-200 text-slate-700 hover:bg-slate-300"
                         }`}
                       >
                         <span
+                          aria-hidden="true"
                           className={`inline-block h-2.5 w-2.5 rounded-full ${
                             plat.actif ? "bg-emerald-400" : "bg-slate-500"
                           }`}
@@ -116,7 +123,7 @@ export function AdminPlatsManager({
                         type="button"
                         disabled={isBusy}
                         onClick={() => toggleFlag(plat, "disponible")}
-                        className={`w-full rounded-lg border px-4 py-2.5 text-xs font-bold transition ${
+                        className={`w-full rounded-lg border px-4 py-2.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
                           plat.disponible
                             ? "border-slate-700 bg-slate-100 text-slate-900 hover:bg-amber-50"
                             : "border-emerald-700 bg-white text-emerald-800 hover:bg-emerald-50"

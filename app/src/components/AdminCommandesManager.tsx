@@ -10,6 +10,10 @@ interface AdminCommandesManagerProps {
   initialCommandes: Commande[];
 }
 
+/**
+ * Écran de réception et validation des commandes clients (vue 5).
+ * Actualise automatiquement la liste toutes les 10 secondes pendant le service.
+ */
 export function AdminCommandesManager({
   initialCommandes,
 }: AdminCommandesManagerProps) {
@@ -61,6 +65,7 @@ export function AdminCommandesManager({
     <div className="min-h-screen bg-slate-50 pb-10">
       <AdminHeader activeTab="commandes" pendingCount={pendingCommandes.length} />
 
+      {/* --- Liste et bandeau de notifications des commandes --- */}
       <main className="mx-auto max-w-3xl px-4 pt-4">
         {/* Bandeau notification commandes en attente */}
         <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
@@ -76,13 +81,14 @@ export function AdminCommandesManager({
             type="button"
             onClick={refreshCommandes}
             disabled={refreshing}
-            className="inline-flex shrink-0 items-center gap-1 rounded-md border border-amber-300 bg-white px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+            className="inline-flex shrink-0 items-center gap-1 rounded-md border border-amber-300 bg-white px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
             Actualiser
           </button>
         </div>
 
+        {/* --- Cartes des commandes (en attente puis validées) --- */}
         <div className="mt-4 space-y-3">
           {commandes.length === 0 ? (
             <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">

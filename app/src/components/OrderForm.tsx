@@ -12,6 +12,10 @@ interface OrderFormProps {
   onOrderSuccess?: () => void;
 }
 
+/**
+ * Formulaire de panier et de validation de commande (vue 2 mobile/tablette et panneau PC 1C).
+ * Enregistre la commande côté serveur puis propose l'envoi récapitulatif sur WhatsApp.
+ */
 export function OrderForm({
   items,
   onUpdateQty,
@@ -83,6 +87,7 @@ export function OrderForm({
     });
 
     return (
+      /* --- Écran de confirmation après enregistrement de la commande --- */
       <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 text-center">
         <CheckCircle2 className="mx-auto h-11 w-11 text-emerald-600" />
         <h2 className="mt-3 text-lg font-bold text-slate-900">
@@ -138,6 +143,7 @@ export function OrderForm({
 
   return (
     <div className="space-y-4">
+      {/* --- Récapitulatif interactif du panier --- */}
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-slate-900">Votre panier</h2>
@@ -205,6 +211,7 @@ export function OrderForm({
         )}
       </div>
 
+      {/* --- Coordonnées client et consentement RGPD --- */}
       <form onSubmit={handleSubmit} className="space-y-3">
         <div>
           <label

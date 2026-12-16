@@ -5,6 +5,10 @@ import { listAllergenes } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
+/**
+ * Page de création d'une nouvelle fiche repas (`/admin/plats/nouveau` — vue 4A).
+ * Charge les allergènes existants côté serveur avant d'afficher le formulaire.
+ */
 export default async function NouveauPlatPage() {
   const session = await getAdminSession();
   if (!session) {

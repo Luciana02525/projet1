@@ -3,6 +3,7 @@ import { parsePositiveInt, requireAdminApi } from "@/lib/api-helpers";
 import { updateCommandeStatut } from "@/lib/queries";
 import type { StatutCommande } from "@/types/snack";
 
+/** PATCH `/api/admin/commandes/[id]` — Permet au gérant de valider une commande reçue. */
 export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> },

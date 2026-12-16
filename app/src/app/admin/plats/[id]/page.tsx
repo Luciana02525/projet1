@@ -5,6 +5,10 @@ import { getPlatById, listAllergenes } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
+/**
+ * Page d'édition d'une fiche repas existante (`/admin/plats/[id]` — vue 4A).
+ * Vérifie la session, valide l'identifiant et renvoie 404 si le plat n'existe pas.
+ */
 export default async function ModifierPlatPage(context: {
   params: Promise<{ id: string }>;
 }) {

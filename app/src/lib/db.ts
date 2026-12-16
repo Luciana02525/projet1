@@ -1,3 +1,7 @@
+/**
+ * Pool de connexions PostgreSQL (Neon / Docker local) et initialisation idempotente du schéma.
+ * Conserve un singleton `global.__snackPool` pour réutiliser les connexions en dev et serverless.
+ */
 import { Pool } from "pg";
 import { hashPassword } from "@/lib/auth";
 
@@ -8,6 +12,10 @@ declare global {
   var __snackSchemaReady: Promise<void> | undefined;
 }
 
+/**
+ * Construit le pool `pg` en activant SSL automatiquement pour Neon (`neon.tech` ou `sslmode=require`).
+ * Retire `sslmode` / `channel_binding` de l'URL afin d'éviter un conflit avec l'objet `ssl` de `pg`.
+ */
 function createPool(): Pool {
   const rawUrl =
     process.env.DATABASE_URL ||
@@ -36,6 +44,7 @@ function createPool(): Pool {
   });
 }
 
+/** Retourne le pool PostgreSQL partagé, en l'initialisant au premier appel. */
 export function getPool(): Pool {
   if (!global.__snackPool) {
     global.__snackPool = createPool();
@@ -43,15 +52,25 @@ export function getPool(): Pool {
   return global.__snackPool;
 }
 
+/**
+ * Crée les tables métier si elles n'existent pas encore et insère les données de départ :
+ * - `allergenes` : référentiel des allergènes déclarés sur les fiches repas ;
+ * - `plats` : plats du jour (aucun stock numérique, uniquement `actif` et `disponible`) ;
+ * - `plat_allergenes` : table d'association N-N entre plats et allergènes ;
+ * - `commandes` / `commande_lignes` : réservations clients avec consentement RGPD ;
+ * - `gerants` : comptes d'administration pour M. PAYET.
+ */
 async function initSchemaAndSeed(): Promise<void> {
   const pool = getPool();
 
   await pool.query(`
+    -- Référentiel des allergènes (extensible depuis la vue 4A)
     CREATE TABLE IF NOT EXISTS allergenes (
       id SERIAL PRIMARY KEY,
       nom VARCHAR(80) NOT NULL UNIQUE
     );
 
+    -- Fiches repas du jour (sans gestion de stock numérique : booléens actif / disponible)
     CREATE TABLE IF NOT EXISTS plats (
       id SERIAL PRIMARY KEY,
       nom VARCHAR(140) NOT NULL,
@@ -63,12 +82,14 @@ async function initSchemaAndSeed(): Promise<void> {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
 
+    -- Association N-N entre plats et allergènes (suppression en cascade)
     CREATE TABLE IF NOT EXISTS plat_allergenes (
       plat_id INTEGER NOT NULL REFERENCES plats(id) ON DELETE CASCADE,
       allergene_id INTEGER NOT NULL REFERENCES allergenes(id) ON DELETE CASCADE,
       PRIMARY KEY (plat_id, allergene_id)
     );
 
+    -- Commandes clients (validation simple : 'en_attente' -> 'validee')
     CREATE TABLE IF NOT EXISTS commandes (
       id SERIAL PRIMARY KEY,
       nom_client VARCHAR(120) NOT NULL,
@@ -79,6 +100,7 @@ async function initSchemaAndSeed(): Promise<void> {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
 
+    -- Lignes figées d'une commande (nom et prix copiés au moment de la réservation)
     CREATE TABLE IF NOT EXISTS commande_lignes (
       id SERIAL PRIMARY KEY,
       commande_id INTEGER NOT NULL REFERENCES commandes(id) ON DELETE CASCADE,
@@ -88,6 +110,7 @@ async function initSchemaAndSeed(): Promise<void> {
       prix_unitaire_cents INTEGER NOT NULL CHECK (prix_unitaire_cents > 0)
     );
 
+    -- Comptes gérants (mot de passe haché avec scrypt)
     CREATE TABLE IF NOT EXISTS gerants (
       id SERIAL PRIMARY KEY,
       identifiant VARCHAR(80) NOT NULL UNIQUE,
@@ -173,6 +196,7 @@ async function initSchemaAndSeed(): Promise<void> {
   }
 }
 
+/** Garantit que le schéma PostgreSQL et les données initiales sont prêts avant toute requête. */
 export async function ensureDbReady(): Promise<Pool> {
   if (!global.__snackSchemaReady) {
     global.__snackSchemaReady = initSchemaAndSeed().catch((err) => {

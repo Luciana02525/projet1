@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { ensureDbReady } from "@/lib/db";
 import { setAdminSessionCookie, verifyPassword } from "@/lib/auth";
 
+/** POST `/api/auth/login` — Authentifie le gérant et dépose le cookie HttpOnly de session. */
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;

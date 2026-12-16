@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/api-helpers";
 import { createAllergene } from "@/lib/queries";
 
+/** POST `/api/admin/allergenes` — Ajoute un allergène personnalisé depuis la vue 4A. */
 export async function POST(request: Request) {
   const denied = await requireAdminApi();
   if (denied) return denied;

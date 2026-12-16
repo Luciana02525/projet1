@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import { parsePositiveInt, requireAdminApi, validatePlatPayload } from "@/lib/api-helpers";
 import { patchPlatFlags, updatePlat } from "@/lib/queries";
 
+/**
+ * PATCH `/api/admin/plats/[id]` — Deux usages gérant :
+ * 1. Bascule rapide en un clic d'un drapeau booléen (`actif` ou `disponible`) ;
+ * 2. Mise à jour complète de la fiche repas depuis la vue 4A.
+ */
 export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> },
@@ -17,6 +22,7 @@ export async function PATCH(
 
   try {
     const body = (await request.json()) as Record<string, unknown>;
+    // Si seul un booléen est envoyé sans champ `nom`, on ne modifie que les drapeaux
     const hasFlagOnly =
       (typeof body.actif === "boolean" || typeof body.disponible === "boolean") &&
       body.nom === undefined;
