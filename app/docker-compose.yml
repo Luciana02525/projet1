@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: snack_traiteur_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: snack_traiteur
+      POSTGRES_USER: snack
+      POSTGRES_PASSWORD: snack_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U snack -d snack_traiteur"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: snack_traiteur_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://snack:snack_dev_password@db:5432/snack_traiteur
+      SESSION_SECRET: ${SESSION_SECRET:-dev-session-secret-a-changer-en-prod}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-payet}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-snackpayet}
+      NEXT_PUBLIC_WHATSAPP_PHONE: ${NEXT_PUBLIC_WHATSAPP_PHONE:-}
+
+volumes:
+  postgres_data:
