@@ -88,17 +88,17 @@ export function OrderForm({
 
     return (
       /* --- Écran de confirmation après enregistrement de la commande --- */
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 text-center">
-        <CheckCircle2 className="mx-auto h-11 w-11 text-emerald-600" />
-        <h2 className="mt-3 text-lg font-bold text-slate-900">
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-center">
+        <CheckCircle2 className="mx-auto h-11 w-11 text-[#134E4A]" />
+        <h2 className="mt-3 text-lg font-bold text-stone-900">
           Commande #{confirmedOrder.commande.id} envoyée
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-stone-600">
           Merci {confirmedOrder.commande.nom_client} ! Retrait et paiement sur place au Snack
           Traiteur M. PAYET le midi (fermeture à 14h00).
         </p>
 
-        <div className="mt-4 rounded-lg border border-emerald-200 bg-white p-3 text-left text-xs text-slate-700">
+        <div className="mt-4 rounded-xl border border-emerald-200 bg-white p-3 text-left text-xs text-stone-700">
           {confirmedOrder.orderedItems.map((item) => (
             <div key={item.platId} className="flex justify-between py-0.5">
               <span>
@@ -109,7 +109,7 @@ export function OrderForm({
               </span>
             </div>
           ))}
-          <div className="mt-2 flex justify-between border-t border-slate-200 pt-2 text-sm font-bold text-slate-900">
+          <div className="mt-2 flex justify-between border-t border-[#E8DEC8] pt-2 text-sm font-bold text-stone-900">
             <span>Total</span>
             <span>{formatEuro(confirmedOrder.commande.total_cents)}</span>
           </div>
@@ -119,7 +119,7 @@ export function OrderForm({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-600 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-[#134E4A] bg-white px-4 py-2.5 text-sm font-semibold text-[#134E4A] hover:bg-emerald-50"
         >
           <MessageCircle className="h-4 w-4" />
           Envoyer mon panier sur WhatsApp
@@ -133,7 +133,7 @@ export function OrderForm({
             setTelephoneClient("");
             setRgpdAccepted(false);
           }}
-          className="mt-3 text-xs font-medium text-slate-600 underline hover:text-slate-900"
+          className="mt-3 text-xs font-medium text-stone-600 underline hover:text-stone-900"
         >
           Passer une autre commande
         </button>
@@ -144,14 +144,14 @@ export function OrderForm({
   return (
     <div className="space-y-4">
       {/* --- Récapitulatif interactif du panier --- */}
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <div className="rounded-xl border border-[#E8DEC8] bg-[#FCF8F0] p-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-slate-900">Votre panier</h2>
+          <h2 className="text-sm font-bold text-stone-900">Votre panier</h2>
           {items.length > 0 && (
             <button
               type="button"
               onClick={onClearCart}
-              className="text-xs text-slate-500 hover:text-red-600"
+              className="text-xs text-stone-500 hover:text-red-600"
             >
               Vider
             </button>
@@ -159,7 +159,7 @@ export function OrderForm({
         </div>
 
         {items.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-stone-500">
             Aucun plat sélectionné pour le moment.
           </p>
         ) : (
@@ -170,8 +170,8 @@ export function OrderForm({
                 className="flex items-center justify-between gap-2 text-sm"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium text-slate-800">{item.nom}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="truncate font-medium text-stone-800">{item.nom}</p>
+                  <p className="text-xs text-stone-500">
                     {formatEuro(item.prix_cents)} / barquette
                   </p>
                 </div>
@@ -180,7 +180,7 @@ export function OrderForm({
                     type="button"
                     aria-label={`Retirer ${item.nom}`}
                     onClick={() => onUpdateQty(item.platId, -1)}
-                    className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                    className="flex h-7 w-7 items-center justify-center rounded-md border border-[#E8DEC8] bg-white text-stone-700 hover:bg-amber-50"
                   >
                     {item.quantite === 1 ? (
                       <Trash2 className="h-3.5 w-3.5 text-red-500" />
@@ -195,7 +195,7 @@ export function OrderForm({
                     type="button"
                     aria-label={`Ajouter ${item.nom}`}
                     onClick={() => onUpdateQty(item.platId, 1)}
-                    className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                    className="flex h-7 w-7 items-center justify-center rounded-md border border-[#E8DEC8] bg-white text-stone-700 hover:bg-amber-50"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -203,9 +203,9 @@ export function OrderForm({
               </div>
             ))}
 
-            <div className="flex items-center justify-between border-t border-slate-200 pt-2.5 text-sm font-bold text-slate-900">
+            <div className="flex items-center justify-between border-t border-[#E8DEC8] pt-2.5 text-sm font-bold text-stone-900">
               <span>Total à payer sur place</span>
-              <span>{formatEuro(totalCents)}</span>
+              <span className="text-[#C2410C]">{formatEuro(totalCents)}</span>
             </div>
           </div>
         )}
@@ -216,7 +216,7 @@ export function OrderForm({
         <div>
           <label
             htmlFor="nom_client"
-            className="block text-xs font-semibold text-slate-700"
+            className="block text-xs font-semibold text-stone-700"
           >
             Nom / Prénom *
           </label>
@@ -227,14 +227,14 @@ export function OrderForm({
             value={nomClient}
             onChange={(e) => setNomClient(e.target.value)}
             placeholder="Ex : Robert"
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-amber-600 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-[#E8DEC8] bg-white px-3 py-2 text-sm text-stone-900 focus:border-[#C2410C] focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="telephone_client"
-            className="block text-xs font-semibold text-slate-700"
+            className="block text-xs font-semibold text-stone-700"
           >
             Téléphone *
           </label>
@@ -245,16 +245,16 @@ export function OrderForm({
             value={telephoneClient}
             onChange={(e) => setTelephoneClient(e.target.value)}
             placeholder="Ex : 0692 XX XX XX"
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-amber-600 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-[#E8DEC8] bg-white px-3 py-2 text-sm text-stone-900 focus:border-[#C2410C] focus:outline-none"
           />
         </div>
 
-        <label className="flex cursor-pointer items-start gap-2 text-xs text-slate-600">
+        <label className="flex cursor-pointer items-start gap-2 text-xs text-stone-600">
           <input
             type="checkbox"
             checked={rgpdAccepted}
             onChange={(e) => setRgpdAccepted(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-slate-900"
+            className="mt-0.5 h-4 w-4 rounded border-[#E8DEC8] accent-[#C2410C]"
           />
           <span>
             J&apos;accepte que mon numéro soit utilisé uniquement pour suivre ma
@@ -271,7 +271,7 @@ export function OrderForm({
         <button
           type="submit"
           disabled={submitting || items.length === 0}
-          className="w-full rounded-lg bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
+          className="w-full rounded-xl bg-[#C2410C] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#9A3412] disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500"
         >
           {submitting ? "Envoi en cours..." : "Valider ma commande"}
         </button>

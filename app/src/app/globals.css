@@ -1,23 +1,33 @@
 /* ==========================================================================
    Feuille de styles globale — Snack Traiteur M. PAYET
+   Palette « Case Créole & Épices » (La Réunion)
    ========================================================================== */
 
 @import "tailwindcss";
 
-/* --- Base typographique et palette par défaut --- */
+/* --- Jetons de thème Tailwind v4 et typographie principale --- */
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* --- Variables CSS de la palette créole --- */
 :root {
-  --surface-page: #f8fafc;
-  --ink-primary: #0f172a;
+  --surface-page: #fcf8f0;
+  --surface-card: #ffffff;
+  --border-warm: #e8dec8;
+  --ink-primary: #1f2937;
+  --brand-green: #134e4a;
+  --brand-terracotta: #c2410c;
 }
 
 body {
   background-color: var(--surface-page);
   color: var(--ink-primary);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* --- Accessibilité : contour clavier bien visible sur les éléments interactifs --- */
 :where(a, button, input, textarea, select):focus-visible {
-  outline: 2px solid #b45309;
+  outline: 2px solid var(--brand-terracotta);
   outline-offset: 2px;
 }

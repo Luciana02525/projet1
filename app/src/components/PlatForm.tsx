@@ -126,34 +126,42 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-10">
+    <div className="min-h-screen bg-[#FCF8F0] pb-10">
       {/* --- En-tête formulaire fiche repas (vue 4A) --- */}
-      <header className="bg-slate-900 text-white shadow-sm">
-        <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-4">
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Retour
-          </Link>
-          <h1 className="text-base font-bold sm:text-lg">
-            {isEdit ? "Modifier la fiche repas" : "Nouvelle fiche repas"}
-          </h1>
+      <header className="border-b border-[#0F3F3C] bg-[#134E4A] text-[#FCF8F0] shadow-md">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3.5">
+          <div className="flex items-center gap-3">
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200/20 bg-[#0F3F3C] px-3 py-1.5 text-xs font-semibold text-amber-100 hover:bg-[#0B302D]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Retour
+            </Link>
+            <h1 className="text-base font-bold text-white sm:text-lg">
+              {isEdit ? "Modifier la fiche repas" : "Nouvelle fiche repas"}
+            </h1>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-snack-payet.jpg"
+            alt="Logo Snack Traiteur M. PAYET"
+            className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-amber-200/35"
+          />
         </div>
       </header>
 
       <main className="mx-auto max-w-xl px-4 pt-5">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+          className="space-y-4 rounded-2xl border border-[#E8DEC8] bg-white p-5 shadow-sm"
         >
           {/* Photo prise sur téléphone / fichier */}
           <div>
-            <span className="block text-xs font-bold text-slate-700">
+            <span className="block text-xs font-bold text-stone-700">
               Photo du plat
             </span>
-            <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-center hover:border-slate-400">
+            <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#E8DEC8] bg-[#FCF8F0] p-4 text-center hover:border-[#C2410C]/50">
               {photoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -162,9 +170,9 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
                   className="mb-2 h-36 w-full rounded-lg object-cover"
                 />
               ) : (
-                <Camera className="mb-1.5 h-7 w-7 text-slate-500" />
+                <Camera className="mb-1.5 h-7 w-7 text-[#C2410C]" />
               )}
-              <span className="text-xs font-semibold text-slate-700">
+              <span className="text-xs font-semibold text-stone-700">
                 {photoUrl
                   ? "Changer la photo"
                   : "+ Prendre / Choisir une photo"}
@@ -181,7 +189,7 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
               <button
                 type="button"
                 onClick={() => setPhotoUrl("")}
-                className="mt-1 text-xs text-slate-500 underline hover:text-red-600"
+                className="mt-1 text-xs text-stone-500 underline hover:text-red-600"
               >
                 Retirer la photo
               </button>
@@ -193,7 +201,7 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
             <div>
               <label
                 htmlFor="plat_nom"
-                className="block text-xs font-bold text-slate-700"
+                className="block text-xs font-bold text-stone-700"
               >
                 Nom du plat *
               </label>
@@ -204,14 +212,14 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
                 value={nom}
                 onChange={(e) => setNom(e.target.value)}
                 placeholder="Ex : Rougaille saucisse"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-[#E8DEC8] bg-white px-3 py-2 text-sm text-stone-900 focus:border-[#C2410C] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="plat_prix"
-                className="block text-xs font-bold text-slate-700"
+                className="block text-xs font-bold text-stone-700"
               >
                 Prix (€) *
               </label>
@@ -223,7 +231,7 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
                 value={prixEuros}
                 onChange={(e) => setPrixEuros(e.target.value)}
                 placeholder="8.00"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-[#E8DEC8] bg-white px-3 py-2 text-sm text-stone-900 focus:border-[#C2410C] focus:outline-none"
               />
             </div>
           </div>
@@ -232,7 +240,7 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
           <div>
             <label
               htmlFor="plat_desc"
-              className="block text-xs font-bold text-slate-700"
+              className="block text-xs font-bold text-stone-700"
             >
               Description (facultatif)
             </label>
@@ -242,13 +250,13 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Ex : Riz blanc, grains, piment à part..."
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-[#E8DEC8] bg-white px-3 py-2 text-sm text-stone-900 focus:border-[#C2410C] focus:outline-none"
             />
           </div>
 
           {/* Allergènes + ajout de nouvel allergène (Vue 4A) */}
-          <div className="space-y-2.5 border-t border-slate-200 pt-3">
-            <span className="block text-xs font-bold text-slate-900">
+          <div className="space-y-2.5 border-t border-[#E8DEC8] pt-3">
+            <span className="block text-xs font-bold text-stone-900">
               Allergènes
             </span>
 
@@ -256,13 +264,13 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
               {allergenes.map((alg) => (
                 <label
                   key={alg.id}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-800 hover:bg-slate-100"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#E8DEC8] bg-[#FCF8F0] px-2.5 py-2 text-xs text-stone-800 hover:bg-amber-50"
                 >
                   <input
                     type="checkbox"
                     checked={selectedAllergeneIds.includes(alg.id)}
                     onChange={() => toggleAllergene(alg.id)}
-                    className="h-4 w-4 rounded border-slate-300 accent-slate-900"
+                    className="h-4 w-4 rounded border-[#E8DEC8] accent-[#C2410C]"
                   />
                   <span className="truncate font-medium">{alg.nom}</span>
                 </label>
@@ -272,7 +280,7 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
             <div className="pt-1">
               <label
                 htmlFor="nouvel_allergene"
-                className="block text-xs text-slate-600"
+                className="block text-xs text-stone-600"
               >
                 Ajouter un nouvel allergène :
               </label>
@@ -289,13 +297,13 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
                     }
                   }}
                   placeholder="Ex : Moutarde, Céleri..."
-                  className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-slate-900 focus:outline-none"
+                  className="min-w-0 flex-1 rounded-lg border border-[#E8DEC8] bg-white px-3 py-2 text-xs text-stone-900 focus:border-[#C2410C] focus:outline-none"
                 />
                 <button
                   type="button"
                   disabled={addingAllergene || !newAllergeneNom.trim()}
                   onClick={handleAddAllergene}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold text-white hover:bg-slate-900 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#134E4A] px-3 py-2 text-xs font-bold text-white hover:bg-[#0F3F3C] disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Ajouter
@@ -315,20 +323,20 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-800 disabled:bg-slate-400"
+              className="w-full rounded-xl bg-[#C2410C] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#9A3412] disabled:bg-stone-300 disabled:text-stone-500"
             >
               {saving ? "Enregistrement..." : "Enregistrer le plat"}
             </button>
 
             <Link
               href="/admin"
-              className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-center text-sm font-bold text-slate-700 transition hover:bg-slate-50"
+              className="block w-full rounded-xl border border-[#E8DEC8] bg-white px-4 py-2.5 text-center text-sm font-bold text-stone-700 transition hover:bg-[#FCF8F0]"
             >
               {isEdit ? "Annuler la modification" : "Annuler l'ajout du plat"}
             </Link>
           </div>
 
-          <p className="text-center text-[11px] text-slate-400">
+          <p className="text-center text-[11px] text-stone-400">
             Aucun champ de quantité / stock requis.
           </p>
         </form>

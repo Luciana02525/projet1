@@ -54,14 +54,14 @@ export function AdminPlatsManager({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-10">
+    <div className="min-h-screen bg-[#FCF8F0] pb-10">
       <AdminHeader activeTab="plats" pendingCount={pendingCount} />
 
       {/* --- Bouton création + Liste des plats gérant --- */}
       <main className="mx-auto max-w-3xl px-4 pt-4">
         <Link
           href="/admin/plats/nouveau"
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#9A3412]"
         >
           <Plus className="h-4 w-4" />
           Nouveau plat du jour
@@ -75,7 +75,7 @@ export function AdminPlatsManager({
 
         <div className="mt-4 space-y-4">
           {plats.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+            <div className="rounded-2xl border border-[#E8DEC8] bg-white p-8 text-center text-sm text-stone-500">
               Aucune fiche repas enregistrée. Cliquez sur « + Nouveau plat du jour ».
             </div>
           ) : (
@@ -88,7 +88,7 @@ export function AdminPlatsManager({
                   headerRight={
                     <Link
                       href={`/admin/plats/${plat.id}`}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#E8DEC8] bg-[#FCF8F0] px-2.5 py-1 text-xs font-semibold text-stone-700 hover:bg-amber-50"
                     >
                       <Pencil className="h-3 w-3" />
                       Modifier
@@ -101,16 +101,16 @@ export function AdminPlatsManager({
                         type="button"
                         disabled={isBusy}
                         onClick={() => toggleFlag(plat, "actif")}
-                        className={`flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                        className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
                           plat.actif
-                            ? "bg-slate-800 text-white hover:bg-slate-900"
-                            : "border border-slate-300 bg-slate-200 text-slate-700 hover:bg-slate-300"
+                            ? "bg-[#134E4A] text-white hover:bg-[#0F3F3C]"
+                            : "border border-[#E8DEC8] bg-stone-200 text-stone-600 hover:bg-stone-300"
                         }`}
                       >
                         <span
                           aria-hidden="true"
                           className={`inline-block h-2.5 w-2.5 rounded-full ${
-                            plat.actif ? "bg-emerald-400" : "bg-slate-500"
+                            plat.actif ? "bg-emerald-400" : "bg-stone-400"
                           }`}
                         />
                         {plat.actif
@@ -123,10 +123,10 @@ export function AdminPlatsManager({
                         type="button"
                         disabled={isBusy}
                         onClick={() => toggleFlag(plat, "disponible")}
-                        className={`w-full rounded-lg border px-4 py-2.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                        className={`w-full rounded-xl border px-4 py-2.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
                           plat.disponible
-                            ? "border-slate-700 bg-slate-100 text-slate-900 hover:bg-amber-50"
-                            : "border-emerald-700 bg-white text-emerald-800 hover:bg-emerald-50"
+                            ? "border-[#C2410C]/40 bg-amber-50 text-[#9A3412] hover:bg-amber-100"
+                            : "border-[#134E4A] bg-white text-[#134E4A] hover:bg-emerald-50"
                         }`}
                       >
                         {plat.disponible
