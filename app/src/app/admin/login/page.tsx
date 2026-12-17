@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
               className="h-16 w-16 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/65 shadow-sm"
             />
             <h1 className="text-base font-bold text-white">
-              Espace Gérant — Snack Ti&apos; Payet
+              Espace Gérant
             </h1>
           </div>
           <Link
