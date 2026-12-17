@@ -138,6 +138,14 @@ async function initSchemaAndSeed(): Promise<void> {
     );
   }
 
+  const defaultPlatPhotos = [
+    { nom: "Rougaille saucisse", photo_url: "/images/plats/rougaille-saucisse.jpg" },
+    { nom: "Riz frit poulet caramélisé", photo_url: "/images/plats/riz-frit-poulet-caramelise.jpg" },
+    { nom: "Poisson capitaine frit", photo_url: "/images/plats/poisson-capitaine-frit.jpg" },
+    { nom: "Cari porc", photo_url: "/images/plats/cari-porc.jpg" },
+    { nom: "brède manioc coco", photo_url: "/images/plats/brede-manioc-coco.jpg" },
+  ];
+
   const { rows: platCount } = await pool.query<{ count: string }>(
     "SELECT COUNT(*)::text AS count FROM plats",
   );
@@ -147,6 +155,7 @@ async function initSchemaAndSeed(): Promise<void> {
         nom: "Rougaille saucisse",
         prix_cents: 800,
         description: "Riz blanc, grains, rougaille saucisse maison",
+        photo_url: "/images/plats/rougaille-saucisse.jpg",
         actif: true,
         disponible: true,
         allergenes: [] as string[],
@@ -155,6 +164,7 @@ async function initSchemaAndSeed(): Promise<void> {
         nom: "Riz frit poulet caramélisé",
         prix_cents: 850,
         description: "Riz sauté aux légumes et poulet caramélisé",
+        photo_url: "/images/plats/riz-frit-poulet-caramelise.jpg",
         actif: true,
         disponible: true,
         allergenes: ["Soja", "Sésame"],
@@ -163,6 +173,7 @@ async function initSchemaAndSeed(): Promise<void> {
         nom: "Poisson capitaine frit",
         prix_cents: 900,
         description: "Riz brède et poisson capitaine frit (repas spécial poisson)",
+        photo_url: "/images/plats/poisson-capitaine-frit.jpg",
         actif: true,
         disponible: true,
         allergenes: ["Poisson"],
@@ -171,6 +182,7 @@ async function initSchemaAndSeed(): Promise<void> {
         nom: "Cari porc",
         prix_cents: 850,
         description: "Riz blanc, grains, cari porc traditionnel",
+        photo_url: "/images/plats/cari-porc.jpg",
         actif: true,
         disponible: false,
         allergenes: [] as string[],
@@ -179,9 +191,16 @@ async function initSchemaAndSeed(): Promise<void> {
 
     for (const item of seedPlats) {
       const { rows } = await pool.query<{ id: number }>(
-        `INSERT INTO plats (nom, prix_cents, description, actif, disponible)
-         VALUES ($1, $2, $3, $4, $5) RETURNING id`,
-        [item.nom, item.prix_cents, item.description, item.actif, item.disponible],
+        `INSERT INTO plats (nom, prix_cents, description, photo_url, actif, disponible)
+         VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+        [
+          item.nom,
+          item.prix_cents,
+          item.description,
+          item.photo_url,
+          item.actif,
+          item.disponible,
+        ],
       );
       const platId = rows[0].id;
       for (const alg of item.allergenes) {
@@ -193,6 +212,17 @@ async function initSchemaAndSeed(): Promise<void> {
         );
       }
     }
+  }
+
+  // Associe les photos locales par défaut aux plats existants sans écraser une photo personnalisée
+  for (const item of defaultPlatPhotos) {
+    await pool.query(
+      `UPDATE plats
+       SET photo_url = $2
+       WHERE LOWER(nom) = LOWER($1)
+         AND (photo_url IS NULL OR photo_url = '')`,
+      [item.nom, item.photo_url],
+    );
   }
 }
 
