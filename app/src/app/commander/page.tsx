@@ -56,12 +56,12 @@ export default function CommanderPage() {
               Finaliser ma commande
             </h1>
           </div>
-          {/* Logo blason agrandi à 56px pour garder la lisibilité dans l'en-tête secondaire */}
+          {/* Logo vectoriel à 64px pour garder l'équilibre et la lisibilité dans l'en-tête secondaire */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/logo-snack-payet.jpg"
+            src="/images/logo-snack-payet.svg"
             alt="Logo Snack Ti' Payet"
-            className="h-14 w-14 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/55 shadow-sm"
+            className="h-16 w-16 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/65 shadow-sm"
           />
         </div>
       </header>

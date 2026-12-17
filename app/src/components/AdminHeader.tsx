@@ -29,12 +29,12 @@ export function AdminHeader({ activeTab, pendingCount }: AdminHeaderProps) {
       <header className="border-b border-[#0F3F3C] bg-[#134E4A] text-[#FCF8F0] shadow-md">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3.5">
           <div className="flex items-center gap-3">
-            {/* Logo blason agrandi à 56px dans l'en-tête gérant */}
+            {/* Logo vectoriel à 64px dans l'en-tête gérant */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo-snack-payet.jpg"
+              src="/images/logo-snack-payet.svg"
               alt="Logo Snack Ti' Payet"
-              className="h-14 w-14 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/55 shadow-sm"
+              className="h-16 w-16 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/65 shadow-sm"
             />
             <h1 className="text-base font-bold text-white sm:text-lg">
               Admin — Snack Ti&apos; Payet

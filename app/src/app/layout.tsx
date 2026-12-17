@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "Commandez votre barquette de cuisine traditionnelle de La Réunion entre 10h00 et 11h00 chez Snack Ti' Payet.",
   icons: {
-    icon: "/images/logo-snack-payet.jpg",
+    icon: "/images/logo-snack-payet.svg",
   },
 };
 

@@ -74,25 +74,23 @@ export function ClientMenu({ initialPlats }: ClientMenuProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FCF8F0]">
-      {/* --- En-tête client (Agencement Option B : logo + titre à gauche, horaires en pilule à droite ; Palette Option A) --- */}
-      <header className="border-b border-[#0F3F3C] bg-[#134E4A] text-[#FCF8F0] shadow-md">
+      {/* --- En-tête client (Agencement Option B : logo agrandi + accroche à gauche, horaires en pilule à droite ; Palette Option A) --- */}
+      <header
+        aria-label="En-tête Snack Ti' Payet"
+        className="border-b border-[#0F3F3C] bg-[#134E4A] text-[#FCF8F0] shadow-md"
+      >
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          {/* Bloc identité : blason marmite créole recadré et agrandi (88px mobile / 104px PC) pour une lisibilité optimale */}
-          <div className="flex items-center gap-4">
+          {/* Bloc identité : logo SVG vectoriel grand format équilibré (96px mobile / 124px PC) sans titre redondant à droite */}
+          <div className="flex items-center gap-4 sm:gap-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo-snack-payet.jpg"
+              src="/images/logo-snack-payet.svg"
               alt="Logo Snack Ti' Payet"
-              className="h-[88px] w-[88px] shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/65 shadow-md sm:h-[104px] sm:w-[104px]"
+              className="h-[96px] w-[96px] shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/70 shadow-md sm:h-[124px] sm:w-[124px]"
             />
-            <div>
-              <h1 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                Snack Ti&apos; Payet
-              </h1>
-              <p className="text-xs font-medium text-amber-100/90 sm:text-sm">
-                Cuisine traditionnelle de La Réunion • Fait maison
-              </p>
-            </div>
+            <p className="text-sm font-semibold text-amber-100/95 sm:text-base">
+              Cuisine traditionnelle de La Réunion • Fait maison
+            </p>
           </div>
 
           {/* Pilule horaire à droite sur ordinateur / en dessous sur mobile */}
@@ -106,9 +104,9 @@ export function ClientMenu({ initialPlats }: ClientMenuProps) {
       {/* --- Liste des plats du jour et panier latéral PC --- */}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:pb-12">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-extrabold tracking-tight text-stone-900 sm:text-xl">
+          <h1 className="text-lg font-extrabold tracking-tight text-stone-900 sm:text-xl">
             Plats du jour
-          </h2>
+          </h1>
           <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">
             3 à 4 caris / jour • Fait maison
           </span>

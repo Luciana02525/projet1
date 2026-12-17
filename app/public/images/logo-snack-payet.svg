@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Logo Snack Ti' Payet">
+  <defs>
+    <!-- Arc supérieur pour CUISINE RÉUNIONNAISE (centre 450,450 rayon 296) -->
+    <path id="top-arc-v2" d="M 154 450 A 296 296 0 0 1 746 450" />
+    <clipPath id="inner-disc-clip">
+      <circle cx="450" cy="450" r="342" />
+    </clipPath>
+  </defs>
+
+  <!-- Fond cercle crème -->
+  <circle cx="450" cy="450" r="446" fill="#FCF8F0" />
+
+  <!-- Triple anneau concentrique Case Créole / Terre Cuite / Curcuma -->
+  <circle cx="450" cy="450" r="422" fill="none" stroke="#143F3B" stroke-width="58" />
+  <circle cx="450" cy="450" r="415" fill="none" stroke="#B83B1D" stroke-width="44" />
+  <circle cx="450" cy="450" r="370" fill="none" stroke="#143F3B" stroke-width="48" />
+  <circle cx="450" cy="450" r="369" fill="none" stroke="#D97706" stroke-width="32" />
+  <circle cx="450" cy="450" r="347" fill="none" stroke="#143F3B" stroke-width="10" />
+  <circle cx="450" cy="450" r="342" fill="#FCF8F0" />
+
+  <!-- Texte supérieur discret sur arc (sans letter-spacing pour éviter le rognage) -->
+  <text fill="#134E4A" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="33" font-weight="800">
+    <textPath href="#top-arc-v2" startOffset="50%" text-anchor="middle">CUISINE RÉUNIONNAISE</textPath>
+  </text>
+
+  <!-- Groupe illustration centrale : recentré et proportionné pour dégager les bûches et les flammes au-dessus du ruban -->
+  <g transform="translate(450 382) scale(0.79) translate(-450 -450)" clip-path="url(#inner-disc-clip)">
+    <!-- Bûches croisées sous la marmite (avec cernes de bois) -->
+    <g stroke="#143F3B" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Bûche arrière droite -->
+      <path d="M 488 616 L 672 644 C 686 654 684 682 666 690 L 480 658 Z" fill="#784223" />
+      <ellipse cx="668" cy="667" rx="15" ry="23" transform="rotate(8 668 667)" fill="#E1C396" />
+      <ellipse cx="668" cy="667" rx="8" ry="13" transform="rotate(8 668 667)" fill="none" stroke="#784223" stroke-width="3" />
+
+      <!-- Bûche diagonale gauche-haut vers droite-bas -->
+      <path d="M 294 624 L 584 726 C 598 738 588 766 566 770 L 278 662 Z" fill="#8D4F2B" />
+      <path d="M 344 654 L 428 684 M 458 696 L 532 722" fill="none" stroke="#5A3018" stroke-width="3.5" />
+      <ellipse cx="575" cy="748" rx="17" ry="23" transform="rotate(20 575 748)" fill="#E1C396" />
+      <ellipse cx="575" cy="748" rx="9" ry="13" transform="rotate(20 575 748)" fill="none" stroke="#784223" stroke-width="3" />
+
+      <!-- Bûche diagonale droite-haut vers gauche-bas -->
+      <path d="M 606 624 L 316 726 C 302 738 312 766 334 770 L 622 662 Z" fill="#9E5B34" />
+      <path d="M 484 682 L 550 658 M 378 720 L 444 696" fill="none" stroke="#5A3018" stroke-width="3.5" />
+      <ellipse cx="325" cy="748" rx="17" ry="23" transform="rotate(-20 325 748)" fill="#E1C396" />
+      <ellipse cx="325" cy="748" rx="9" ry="13" transform="rotate(-20 325 748)" fill="none" stroke="#784223" stroke-width="3" />
+    </g>
+
+    <!-- Corps de la marmite en fonte grise -->
+    <g stroke="#143F3B" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Poignée gauche -->
+      <path d="M 244 422 L 194 422 C 174 422 174 476 196 476 L 252 476 Z" fill="#CBD5E1" />
+      <path d="M 228 438 L 200 438 C 192 438 192 460 202 460 L 232 460 Z" fill="#FCF8F0" />
+      <!-- Poignée droite -->
+      <path d="M 656 422 L 706 422 C 726 422 726 476 704 476 L 648 476 Z" fill="#CBD5E1" />
+      <path d="M 672 438 L 700 438 C 708 438 708 460 698 460 L 668 460 Z" fill="#FCF8F0" />
+
+      <!-- Cuve principale -->
+      <path d="M 242 426 L 252 574 C 258 632 346 664 450 664 C 554 664 642 632 648 574 L 658 426 Z" fill="#CBD5E1" />
+      <!-- Ombrage côté droit -->
+      <path d="M 556 440 C 550 530 536 608 498 656 C 578 646 640 618 645 574 L 654 432 Z" fill="#94A3B8" stroke="none" />
+      <!-- Reflet côté gauche -->
+      <path d="M 268 456 L 274 568 C 276 590 288 608 308 622 L 302 568 L 296 456 Z" fill="#E2E8F0" stroke="none" />
+      <!-- Contour redessiné -->
+      <path d="M 242 426 L 252 574 C 258 632 346 664 450 664 C 554 664 642 632 648 574 L 658 426" fill="none" />
+
+      <!-- Rebords supérieur et intérieur du cari -->
+      <ellipse cx="450" cy="422" rx="212" ry="64" fill="#E2E8F0" />
+      <ellipse cx="450" cy="422" rx="194" ry="50" fill="#64748B" />
+      <!-- Bouillon et cari rouge-orangé -->
+      <ellipse cx="450" cy="428" rx="188" ry="44" fill="#D9480F" />
+      <!-- Morceaux du cari -->
+      <path d="M 314 422 L 344 412 L 354 430 L 322 436 Z" fill="#F59E0B" stroke-width="4" />
+      <path d="M 374 402 L 404 396 L 412 414 L 382 420 Z" fill="#9A3412" stroke-width="4" />
+      <path d="M 412 438 L 444 432 L 452 450 L 420 456 Z" fill="#FBBF24" stroke-width="4" />
+      <path d="M 488 408 L 518 398 L 528 416 L 496 424 Z" fill="#F59E0B" stroke-width="4" />
+      <path d="M 544 426 L 574 418 L 582 434 L 550 442 Z" fill="#9A3412" stroke-width="4" />
+      <path d="M 455 412 L 474 408 L 480 422 L 460 424 Z" fill="#FB923C" stroke-width="3.5" />
+      <path d="M 358 444 L 382 440 L 386 454 L 362 456 Z" fill="#9A3412" stroke-width="3.5" />
+      <!-- Touche de persil / coriandre au centre -->
+      <path d="M 444 430 C 430 418 420 424 428 434 C 418 438 424 448 438 442 C 446 452 462 448 456 438 C 470 440 472 428 458 426 C 460 414 446 414 444 430 Z" fill="#22C55E" stroke-width="4" />
+    </g>
+
+    <!-- Flammes souples autour de la marmite -->
+    <g stroke="#143F3B" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Flamme gauche -->
+      <path d="M 326 664 C 300 638 308 594 314 574 C 326 600 344 606 352 628 C 358 608 366 594 366 582 C 384 606 408 624 432 642 C 428 668 402 678 372 676 C 344 674 334 672 326 664 Z" fill="#F97316" />
+      <path d="M 338 660 C 330 640 336 618 340 606 C 350 626 368 634 400 652 C 384 666 352 668 338 660 Z" fill="#FACC15" stroke="none" />
+
+      <!-- Flamme droite -->
+      <path d="M 574 664 C 600 638 592 594 586 574 C 574 600 556 606 548 628 C 542 608 534 594 534 582 C 516 606 492 624 468 642 C 472 668 498 678 528 676 C 556 674 566 672 574 664 Z" fill="#F97316" />
+      <path d="M 562 660 C 570 640 564 618 560 606 C 550 626 532 634 500 652 C 516 666 548 668 562 660 Z" fill="#FACC15" stroke="none" />
+    </g>
+
+    <!-- Volutes de vapeur dessinées (haut-gauche) -->
+    <g stroke="#143F3B" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 336 420 C 318 370 330 318 320 278 C 312 246 318 206 348 198 C 378 192 392 222 374 242 C 362 254 348 244 356 230 C 362 220 350 212 340 220 C 326 232 332 266 344 304 C 354 338 336 378 336 420 Z" fill="#FFFFFF" />
+      <path d="M 308 372 C 296 342 284 316 270 296 C 258 278 264 258 278 252 C 272 272 286 290 302 316 C 314 336 314 354 308 372 Z" fill="#FFFFFF" />
+    </g>
+
+    <!-- Couvercle incliné vers la droite -->
+    <g transform="translate(556 310) rotate(17)" stroke="#143F3B" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="0" cy="14" rx="176" ry="50" fill="#94A3B8" />
+      <ellipse cx="0" cy="4" rx="176" ry="48" fill="#E2E8F0" />
+      <ellipse cx="0" cy="0" rx="152" ry="38" fill="#CBD5E1" />
+      <path d="M -112 -22 C -60 -58 60 -58 112 -22 C 70 -4 30 4 0 4 C -30 4 -70 -4 -112 -22 Z" fill="#E2E8F0" />
+      <ellipse cx="0" cy="-18" rx="68" ry="18" fill="none" stroke-width="4.5" />
+      <path d="M -32 -30 L -28 -54 C -26 -62 26 -62 28 -54 L 32 -30 L 18 -26 L 16 -44 L -16 -44 L -18 -26 Z" fill="#CBD5E1" />
+    </g>
+  </g>
+
+  <!-- Ruban terre cuite façon Variante B placé sous les bûches croisées -->
+  <g>
+    <!-- Pans repliés discrets derrière le ruban -->
+    <path d="M 106 672 L 176 672 L 176 746 L 106 746 L 130 709 Z" fill="#7C2D12" stroke="#143F3B" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 794 672 L 724 672 L 724 746 L 794 746 L 770 709 Z" fill="#7C2D12" stroke="#143F3B" stroke-width="5.5" stroke-linejoin="round" />
+    <polygon points="154,736 176,746 176,722" fill="#431407" />
+    <polygon points="746,736 724,746 724,722" fill="#431407" />
+
+    <!-- Bande principale du ruban -->
+    <rect x="148" y="648" width="604" height="90" rx="14" fill="#B83B1D" stroke="#FCF8F0" stroke-width="10" />
+    <rect x="148" y="648" width="604" height="90" rx="14" fill="none" stroke="#143F3B" stroke-width="6" />
+    <!-- Filet intérieur doré -->
+    <rect x="159" y="658" width="582" height="70" rx="8" fill="none" stroke="#FDE68A" stroke-opacity="0.5" stroke-width="2.5" />
+
+    <!-- Nom du snack en blanc fort contraste -->
+    <text
+      x="450"
+      y="712"
+      text-anchor="middle"
+      fill="#FFFFFF"
+      font-family="'Segoe UI', system-ui, Arial, sans-serif"
+      font-size="56"
+      font-weight="900"
+      letter-spacing="1.5"
+    >SNACK TI' PAYET</text>
+  </g>
+</svg>
