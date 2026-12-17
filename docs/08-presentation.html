@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snack Ti' Payet — Présentation du projet</title>
+  <style>
+    /* ==========================================================================
+       Variables du thème "Case Créole & Épices" (identiques à globals.css)
+       ========================================================================== */
+    :root {
+      --surface-page: #FCF8F0;
+      --surface-card: #FFFFFF;
+      --surface-muted: #F5EFE2;
+      --border-warm: #E8DEC8;
+      --brand-green: #134E4A;
+      --brand-green-dark: #0F3F3C;
+      --brand-terracotta: #C2410C;
+      --brand-terracotta-dark: #9A3412;
+      --brand-amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --ink-primary: #1F2937;
+      --ink-muted: #57534E;
+      --slide-radius: 20px;
+      --shadow-slide: 0 24px 60px -18px rgba(19, 78, 74, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #EFE7D6;
+      color: var(--ink-primary);
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       Structure du lecteur de diaporama (mode présentation écran)
+       ========================================================================== */
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: var(--brand-green);
+      color: #FCF8F0;
+      border-bottom: 2px solid var(--brand-green-dark);
+      flex-shrink: 0;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+    }
+
+    .topbar-brand svg {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FCF8F0;
+      box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.6);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ui {
+      appearance: none;
+      border: 1px solid rgba(253, 230, 138, 0.25);
+      background: var(--brand-green-dark);
+      color: #FEF3C7;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-ui:hover { background: #0B302D; }
+    .btn-ui:active { transform: translateY(1px); }
+    .btn-ui:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-ui.primary {
+      background: var(--brand-terracotta);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+    .btn-ui.primary:hover { background: var(--brand-terracotta-dark); }
+
+    .slide-counter {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #FDE68A;
+      padding: 0 6px;
+    }
+
+    .progress-track {
+      height: 4px;
+      width: 100%;
+      background: rgba(19, 78, 74, 0.15);
+      flex-shrink: 0;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 8.33%;
+      background: linear-gradient(90deg, var(--brand-terracotta), var(--brand-amber));
+      transition: width 0.25s ease;
+    }
+
+    /* Scène centrale */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slides-viewport {
+      width: min(1180px, 100%);
+      height: min(675px, 100%);
+      aspect-ratio: 16 / 9;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       Style d'une diapositive individuelle
+       ========================================================================== */
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: var(--surface-page);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--slide-radius);
+      box-shadow: var(--shadow-slide);
+      padding: 36px 46px 28px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.6; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* En-tête interne de chaque diapo */
+    .slide-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-green);
+      background: #E6F2F0;
+      border: 1px solid #B7DDD8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .kicker.tech {
+      color: #9A3412;
+      background: #FFEDD5;
+      border-color: #FED7AA;
+    }
+
+    h1, h2 {
+      margin: 0;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    h2.slide-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Soulignement pinceau terracotta inspiré des slides de référence */
+    .brush-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .brush-underline::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: -4px;
+      height: 5px;
+      background: var(--brand-terracotta);
+      border-radius: 999px;
+      transform: rotate(-0.6deg);
+      opacity: 0.9;
+    }
+
+    .lead {
+      margin: 8px 0 0;
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border-warm);
+      padding-top: 10px;
+      margin-top: 12px;
+    }
+
+    /* Grilles & Cartes réutilisables */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .split-60-40 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: stretch; }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 15px 18px;
+      box-shadow: 0 4px 14px rgba(31, 41, 55, 0.04);
+    }
+
+    .card.green {
+      background: var(--brand-green);
+      border-color: var(--brand-green-dark);
+      color: #FCF8F0;
+    }
+
+    .card.amber {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }
+
+    .card.terracotta {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-big {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--brand-terracotta);
+      line-height: 1.05;
+    }
+
+    .card.green .metric-big { color: #FDE68A; }
+
+    .metric-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .card.green .metric-label { color: #D1FAE5; }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-warm);
+      color: var(--ink-primary);
+    }
+    .pill.ok { background: #DCFCE7; border-color: #86EFAC; color: #166534; }
+    .pill.warn { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+    .pill.hot { background: #FFEDD5; border-color: #FDBA74; color: #9A3412; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82em;
+      background: #F3EAD8;
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #7C2D12;
+    }
+
+    /* Tableaux éditoriaux */
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: var(--surface-card);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-warm);
+    }
+    table.clean-table th,
+    table.clean-table td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid #EFE6D5;
+      vertical-align: top;
+    }
+    table.clean-table th {
+      background: #F6EFE0;
+      font-weight: 800;
+      color: var(--brand-green);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    table.clean-table tr:last-child td { border-bottom: none; }
+
+    /* Slide 1 Couverture */
+    .cover-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      height: 100%;
+    }
+    .cover-title {
+      font-size: 2.55rem;
+      font-weight: 900;
+      color: var(--brand-green);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+    .cover-sub {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+    .cover-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-green);
+      border-radius: 22px;
+      padding: 26px;
+      color: #FCF8F0;
+      border: 2px solid var(--brand-green-dark);
+      box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.25);
+    }
+    .cover-logo-wrap svg {
+      width: 220px;
+      height: 220px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.25));
+    }
+
+    /* Timeline horizontale */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .time-box {
+      background: var(--surface-card);
+      border: 1px solid var(--border-warm);
+      border-top: 4px solid var(--brand-green);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .time-box.peak { border-top-color: var(--brand-terracotta); background: #FFF7ED; }
+    .time-hour { font-size: 1.05rem; font-weight: 900; color: var(--ink-primary); }
+    .time-desc { font-size: 0.78rem; color: var(--ink-muted); margin-top: 4px; line-height: 1.35; }
+
+    /* Swatches couleurs */
+    .swatch-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .swatch {
+      background: var(--surface-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+    }
+    .swatch-color { height: 42px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.08); margin-bottom: 6px; }
+    .swatch-name { font-size: 0.74rem; font-weight: 800; }
+    .swatch-hex { font-size: 0.7rem; font-family: monospace; color: var(--ink-muted); }
+
+    /* Vue mosaïque (touche G) */
+    .overview-mode .slides-viewport {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    .overview-mode .slide {
+      display: flex;
+      height: 195px;
+      padding: 14px 16px;
+      cursor: pointer;
+      border-radius: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .overview-mode .slide:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-terracotta);
+    }
+    .overview-mode .slide.current-overview {
+      outline: 3px solid var(--brand-terracotta);
+    }
+    .overview-mode .slide h2.slide-title { font-size: 1rem; }
+    .overview-mode .slide .cover-title { font-size: 1.15rem; }
+    .overview-mode .slide .slide-body {
+      opacity: 0.55;
+      transform: scale(0.92);
+      transform-origin: top left;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       Règles d'impression / Export PDF (Ctrl+P -> Enregistrer au format PDF)
+       ========================================================================== */
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+    @media print {
+      html, body { background: var(--surface-page); height: auto; }
+      .topbar, .progress-track { display: none !important; }
+      .deck-shell { display: block; height: auto; width: auto; overflow: visible; }
+      .stage { display: block; padding: 0; overflow: visible; }
+      .slides-viewport { width: 100%; height: auto; aspect-ratio: auto; display: block; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        animation: none !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell" id="deckShell">
+    <!-- Barre de contrôle supérieure (masquée à l'impression PDF) -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span id="miniLogoMount" aria-hidden="true"></span>
+        <span>Snack Ti' Payet — Présentation du projet</span>
+      </div>
+      <div class="topbar-controls">
+        <button type="button" class="btn-ui" id="btnPrev" aria-label="Diapositive précédente">← Précédent</button>
+        <span class="slide-counter" id="slideCounter">1 / 12</span>
+        <button type="button" class="btn-ui" id="btnNext" aria-label="Diapositive suivante">Suivant →</button>
+        <button type="button" class="btn-ui" id="btnOverview" title="Raccourci clavier G">Mosaïque (G)</button>
+        <button type="button" class="btn-ui" id="btnFullscreen" title="Raccourci clavier F">Plein écran (F)</button>
+        <button type="button" class="btn-ui primary" id="btnPrint" title="Exporter en PDF via l'impression navigateur">Export PDF (P)</button>
+      </div>
+    </header>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Zone d'affichage des 12 diapositives -->
+    <main class="stage">
+      <div class="slides-viewport" id="slidesViewport">
+
+        <!-- ================================================================
+             SLIDE 1 — COUVERTURE
+             ================================================================ -->
+        <section class="slide active" data-title="Couverture">
+          <div class="cover-layout">
+            <div>
+              <span class="kicker">Projet Web • La Réunion • Hybride Métier &amp; Technique</span>
+              <h1 class="cover-title">Snack Ti' Payet<br><span class="brush-underline">Commander simple, servir vite</span></h1>
+              <p class="cover-sub">
+                Conception, réalisation et recette d'une application web de commande de repas pour
+                <strong>M. PAYET (Snack Traiteur)</strong> : cuisine créole faite maison, ~200 repas/midi et gestion mobile en 1 clic sous un budget global de <strong>400 €</strong>.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                <span class="pill ok">Next.js 15 + React 19 + TypeScript</span>
+                <span class="pill ok">PostgreSQL Neon</span>
+                <span class="pill hot">25 / 25 cas de recette validés</span>
+                <span class="pill">Déployé sur Vercel &amp; Docker</span>
+              </div>
+              <p style="font-size:0.8rem; color:var(--ink-muted); margin:0;">
+                Navigation : touches <code>←</code> <code>→</code> ou <code>Espace</code> • <code>G</code> Mosaïque • <code>P</code> Export PDF
+              </p>
+            </div>
+            <div class="cover-logo-wrap">
+              <!-- Logo officiel vectoriel SNACK TI' PAYET (source : app/public/images/logo-snack-payet.svg) -->
+              <svg id="officialLogoSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Logo Snack Ti' Payet">
+                <defs>
+                  <path id="top-arc-v2" d="M 154 450 A 296 296 0 0 1 746 450" />
+                  <clipPath id="inner-disc-clip"><circle cx="450" cy="450" r="342" /></clipPath>
+                </defs>
+                <circle cx="450" cy="450" r="446" fill="#FCF8F0" />
+                <circle cx="450" cy="450" r="422" fill="none" stroke="#143F3B" stroke-width="58" />
+                <circle cx="450" cy="450" r="415" fill="none" stroke="#B83B1D" stroke-width="44" />
+                <circle cx="450" cy="450" r="370" fill="none" stroke="#143F3B" stroke-width="48" />
+                <circle cx="450" cy="450" r="369" fill="none" stroke="#D97706" stroke-width="32" />
+                <circle cx="450" cy="450" r="347" fill="none" stroke="#143F3B" stroke-width="10" />
+                <circle cx="450" cy="450" r="342" fill="#FCF8F0" />
+                <text fill="#134E4A" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="33" font-weight="800">
+                  <textPath href="#top-arc-v2" startOffset="50%" text-anchor="middle">CUISINE RÉUNIONNAISE</textPath>
+                </text>
+                <g transform="translate(450 382) scale(0.79) translate(-450 -450)" clip-path="url(#inner-disc-clip)">
+                  <g stroke="#143F3B" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M 488 616 L 672 644 C 686 654 684 682 666 690 L 480 658 Z" fill="#784223" />
+                    <ellipse cx="668" cy="667" rx="15" ry="23" transform="rotate(8 668 667)" fill="#E1C396" />
+                    <ellipse cx="668" cy="667" rx="8" ry="13" transform="rotate(8 668 667)" fill="none" stroke="#784223" stroke-width="3" />
+                    <path d="M 294 624 L 584 726 C 598 738 588 766 566 770 L 278 662 Z" fill="#8D4F2B" />
+                    <path d="M 344 654 L 428 684 M 458 696 L 532 722" fill="none" stroke="#5A3018" stroke-width="3.5" />
+                    <ellipse cx="575" cy="748" rx="17" ry="23" transform="rotate(20 575 748)" fill="#E1C396" />
+                    <ellipse cx="575" cy="748" rx="9" ry="13" transform="rotate(20 575 748)" fill="none" stroke="#784223" stroke-width="3" />
+                    <path d="M 606 624 L 316 726 C 302 738 312 766 334 770 L 622 662 Z" fill="#9E5B34" />
+                    <path d="M 484 682 L 550 658 M 378 720 L 444 696" fill="none" stroke="#5A3018" stroke-width="3.5" />
+                    <ellipse cx="325" cy="748" rx="17" ry="23" transform="rotate(-20 325 748)" fill="#E1C396" />
+                    <ellipse cx="325" cy="748" rx="9" ry="13" transform="rotate(-20 325 748)" fill="none" stroke="#784223" stroke-width="3" />
+                  </g>
+                  <g stroke="#143F3B" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M 244 422 L 194 422 C 174 422 174 476 196 476 L 252 476 Z" fill="#CBD5E1" />
+                    <path d="M 228 438 L 200 438 C 192 438 192 460 202 460 L 232 460 Z" fill="#FCF8F0" />
+                    <path d="M 656 422 L 706 422 C 726 422 726 476 704 476 L 648 476 Z" fill="#CBD5E1" />
+                    <path d="M 672 438 L 700 438 C 708 438 708 460 698 460 L 668 460 Z" fill="#FCF8F0" />
+                    <path d="M 242 426 L 252 574 C 258 632 346 664 450 664 C 554 664 642 632 648 574 L 658 426 Z" fill="#CBD5E1" />
+                    <path d="M 556 440 C 550 530 536 608 498 656 C 578 646 640 618 645 574 L 654 432 Z" fill="#94A3B8" stroke="none" />
+                    <path d="M 268 456 L 274 568 C 276 590 288 608 308 622 L 302 568 L 296 456 Z" fill="#E2E8F0" stroke="none" />
+                    <path d="M 242 426 L 252 574 C 258 632 346 664 450 664 C 554 664 642 632 648 574 L 658 426" fill="none" />
+                    <ellipse cx="450" cy="422" rx="212" ry="64" fill="#E2E8F0" />
+                    <ellipse cx="450" cy="422" rx="194" ry="50" fill="#64748B" />
+                    <ellipse cx="450" cy="428" rx="188" ry="44" fill="#D9480F" />
+                    <path d="M 314 422 L 344 412 L 354 430 L 322 436 Z" fill="#F59E0B" stroke-width="4" />
+                    <path d="M 374 402 L 404 396 L 412 414 L 382 420 Z" fill="#9A3412" stroke-width="4" />
+                    <path d="M 412 438 L 444 432 L 452 450 L 420 456 Z" fill="#FBBF24" stroke-width="4" />
+                    <path d="M 488 408 L 518 398 L 528 416 L 496 424 Z" fill="#F59E0B" stroke-width="4" />
+                    <path d="M 544 426 L 574 418 L 582 434 L 550 442 Z" fill="#9A3412" stroke-width="4" />
+                    <path d="M 455 412 L 474 408 L 480 422 L 460 424 Z" fill="#FB923C" stroke-width="3.5" />
+                    <path d="M 358 444 L 382 440 L 386 454 L 362 456 Z" fill="#9A3412" stroke-width="3.5" />
+                    <path d="M 444 430 C 430 418 420 424 428 434 C 418 438 424 448 438 442 C 446 452 462 448 456 438 C 470 440 472 428 458 426 C 460 414 446 414 444 430 Z" fill="#22C55E" stroke-width="4" />
+                  </g>
+                  <g stroke="#143F3B" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M 326 664 C 300 638 308 594 314 574 C 326 600 344 606 352 628 C 358 608 366 594 366 582 C 384 606 408 624 432 642 C 428 668 402 678 372 676 C 344 674 334 672 326 664 Z" fill="#F97316" />
+                    <path d="M 338 660 C 330 640 336 618 340 606 C 350 626 368 634 400 652 C 384 666 352 668 338 660 Z" fill="#FACC15" stroke="none" />
+                    <path d="M 574 664 C 600 638 592 594 586 574 C 574 600 556 606 548 628 C 542 608 534 594 534 582 C 516 606 492 624 468 642 C 472 668 498 678 528 676 C 556 674 566 672 574 664 Z" fill="#F97316" />
+                    <path d="M 562 660 C 570 640 564 618 560 606 C 550 626 532 634 500 652 C 516 666 548 668 562 660 Z" fill="#FACC15" stroke="none" />
+                  </g>
+                  <g stroke="#143F3B" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M 336 420 C 318 370 330 318 320 278 C 312 246 318 206 348 198 C 378 192 392 222 374 242 C 362 254 348 244 356 230 C 362 220 350 212 340 220 C 326 232 332 266 344 304 C 354 338 336 378 336 420 Z" fill="#FFFFFF" />
+                    <path d="M 308 372 C 296 342 284 316 270 296 C 258 278 264 258 278 252 C 272 272 286 290 302 316 C 314 336 314 354 308 372 Z" fill="#FFFFFF" />
+                  </g>
+                  <g transform="translate(556 310) rotate(17)" stroke="#143F3B" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                    <ellipse cx="0" cy="14" rx="176" ry="50" fill="#94A3B8" />
+                    <ellipse cx="0" cy="4" rx="176" ry="48" fill="#E2E8F0" />
+                    <ellipse cx="0" cy="0" rx="152" ry="38" fill="#CBD5E1" />
+                    <path d="M -112 -22 C -60 -58 60 -58 112 -22 C 70 -4 30 4 0 4 C -30 4 -70 -4 -112 -22 Z" fill="#E2E8F0" />
+                    <ellipse cx="0" cy="-18" rx="68" ry="18" fill="none" stroke-width="4.5" />
+                    <path d="M -32 -30 L -28 -54 C -26 -62 26 -62 28 -54 L 32 -30 L 18 -26 L 16 -44 L -16 -44 L -18 -26 Z" fill="#CBD5E1" />
+                  </g>
+                </g>
+                <g>
+                  <path d="M 106 672 L 176 672 L 176 746 L 106 746 L 130 709 Z" fill="#7C2D12" stroke="#143F3B" stroke-width="5.5" stroke-linejoin="round" />
+                  <path d="M 794 672 L 724 672 L 724 746 L 794 746 L 770 709 Z" fill="#7C2D12" stroke="#143F3B" stroke-width="5.5" stroke-linejoin="round" />
+                  <polygon points="154,736 176,746 176,722" fill="#431407" />
+                  <polygon points="746,736 724,746 724,722" fill="#431407" />
+                  <rect x="148" y="648" width="604" height="90" rx="14" fill="#B83B1D" stroke="#FCF8F0" stroke-width="10" />
+                  <rect x="148" y="648" width="604" height="90" rx="14" fill="none" stroke="#143F3B" stroke-width="6" />
+                  <rect x="159" y="658" width="582" height="70" rx="8" fill="none" stroke="#FDE68A" stroke-opacity="0.5" stroke-width="2.5" />
+                  <text x="450" y="712" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="1.5">SNACK TI' PAYET</text>
+                </g>
+              </svg>
+              <p style="margin:12px 0 0; font-size:0.86rem; font-weight:700; color:#FEF3C7; text-align:center;">
+                Cuisine traditionnelle réunionnaise • Fait maison
+              </p>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Snack Ti' Payet — M. PAYET</span>
+            <span>Diapositive 1 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 2 — CONTEXTE & PROBLÈME MÉTIER
+             ================================================================ -->
+        <section class="slide" data-title="Contexte & Problème">
+          <header class="slide-head">
+            <div>
+              <span class="kicker">1. Cadrage &amp; Besoins client</span>
+              <h2 class="slide-title"><span class="brush-underline">Contexte &amp; Problème</span> de M. PAYET</h2>
+              <p class="lead">Fluidifier le pic d'appels du midi (~200 repas) sans ajouter de saisie complexe.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="timeline">
+              <div class="time-box">
+                <div class="time-hour">06h00</div>
+                <div class="time-desc">Préparation des <strong>3 à 4 caris</strong> du jour (dont un <strong>spécial poisson</strong>) et création des fiches.</div>
+              </div>
+              <div class="time-box peak">
+                <div class="time-hour">10h00 – 11h00</div>
+                <div class="time-desc"><strong>Pic critique</strong> : appels simultanés + clients sur place + mise en barquette.</div>
+              </div>
+              <div class="time-box">
+                <div class="time-hour">14h00</div>
+                <div class="time-desc">Fermeture du snack après le service d'environ <strong>200 repas</strong>.</div>
+              </div>
+              <div class="time-box">
+                <div class="time-hour">~18h00</div>
+                <div class="time-desc">Vente physique du surplus éventuel de fin de journée.</div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card terracotta">
+                <h3>Points de blocage initiaux</h3>
+                <ul class="clean">
+                  <li>Prise de commande <strong>manuelle sur papier</strong> et surcharge d'appels à 10h00–11h00.</li>
+                  <li>Risque de promettre un plat déjà épuisé et perte de temps au téléphone.</li>
+                  <li><strong>Contrainte gérant</strong> : aucun temps pour gérer un outil complexe ni compter ses barquettes.</li>
+                </ul>
+              </div>
+              <div class="card green">
+                <h3>Exigences non négociables</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
+                  <div>
+                    <div class="metric-big">400 €</div>
+                    <div class="metric-label">Budget max (hébergement + dev)</div>
+                  </div>
+                  <div>
+                    <div class="metric-big">0 stock</div>
+                    <div class="metric-label">Aucun compteur numérique</div>
+                  </div>
+                </div>
+                <p style="color:#E6F2F0;">Un seul bouton 1-clic pour passer un plat en <strong>Indisponible</strong> sur téléphone.</p>
+              </div>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Sources : docs/01-cadrage.md &amp; docs/02-compte-rendu.md</span>
+            <span>Diapositive 2 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 3 — PERSONAS & ADOPTION CLIENT
+             ================================================================ -->
+        <section class="slide" data-title="Personas & Clients">
+          <header class="slide-head">
+            <div>
+              <span class="kicker">2. Utilisateurs &amp; Expérience</span>
+              <h2 class="slide-title"><span class="brush-underline">3 Personas</span> représentatifs &amp; adoption</h2>
+              <p class="lead">Une clientèle fidèle déjà habituée au mobile et aux réservations en ligne.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card">
+                <h3>Robert, 19 ans <span class="pill">Mobile</span></h3>
+                <p style="color:var(--brand-terracotta); font-weight:700; margin-bottom:6px;">Étudiant • 10h45 à l'école</p>
+                <ul class="clean">
+                  <li>Veut un <strong>rougaille saucisse</strong>.</li>
+                  <li>Souhaite retirer sa barquette <strong>dans la minute</strong> sans faire la queue.</li>
+                  <li><em>« J'ai faim, je veux manger le plus vite possible. »</em></li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>TECHER, 39 ans <span class="pill">Mobile</span></h3>
+                <p style="color:var(--brand-terracotta); font-weight:700; margin-bottom:6px;">Salarié • 11h20 au travail</p>
+                <ul class="clean">
+                  <li>A raté le rougaille saucisse, se rabat sur un <strong>riz frit poulet caramélisé</strong>.</li>
+                  <li>Doit voir en ligne ce qui est déjà <strong>Indisponible</strong>.</li>
+                  <li><em>« Est-ce possible de commander dès 08h00 ? »</em></li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Jacarandas, 24 ans <span class="pill warn">Tablette</span></h3>
+                <p style="color:var(--brand-terracotta); font-weight:700; margin-bottom:6px;">Professeur • 12h00 à l'école</p>
+                <ul class="clean">
+                  <li>Cherche absolument le <strong>spécial poisson</strong> (<em>riz brède, capitaine frit</em>).</li>
+                  <li>Privilégie une grille claire de 2 colonnes sur <strong>tablette</strong>.</li>
+                  <li><em>« J'espère trouver un repas au poisson. »</em></li>
+                </ul>
+              </div>
+            </div>
+            <div class="card amber" style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+              <div>
+                <h3 style="margin-bottom:4px;">Transition téléphone → site web sans friction</h3>
+                <p><strong>1. QR code</strong> affiché sur place et partagé sur Instagram • <strong>2. Message avec le lien du site</strong> renvoyé aux clients qui téléphonent encore.</p>
+              </div>
+              <span class="pill hot">Commande &lt; 1 min</span>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Source : docs/03-utilisateur.md (Personas, cartes d'empathie &amp; parcours)</span>
+            <span>Diapositive 3 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 4 — SOLUTION RETENUE & RÈGLES MÉTIER
+             ================================================================ -->
+        <section class="slide" data-title="Solution & MVP">
+          <header class="slide-head">
+            <div>
+              <span class="kicker">3. Conception fonctionnelle (MoSCoW)</span>
+              <h2 class="slide-title">Arbitrages <span class="brush-underline">MVP &amp; Règles métier</span></h2>
+              <p class="lead">Chaque choix fonctionnel protège le temps de M. PAYET et le plafond des 400 €.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <h3>Périmètre livré (Must + Should)</h3>
+                <ul class="clean">
+                  <li><span class="pill ok">Must</span> Menu multiplateforme (Mobile, Tablette, PC) : photo, nom, prix, description optionnelle et <strong>allergènes</strong>.</li>
+                  <li><span class="pill ok">Must</span> Tunnel de commande rapide avec <strong>consentement RGPD</strong> obligatoire sur le téléphone.</li>
+                  <li><span class="pill ok">Must</span> Espace gérant mobile : fiches repas + <strong>1-clic Indisponible</strong> + validation commandes.</li>
+                  <li><span class="pill warn">Should</span> Partage panier WhatsApp via lien gratuit <code>wa.me</code> + affichage clair des horaires.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Simplifications volontaires (Won't / Règles d'or)</h3>
+                <ul class="clean">
+                  <li><strong>Pas de stock numérique</strong> : deux booléens simples suffisent — <code>actif</code> (visible sur la carte) et <code>disponible</code> (commandable ou <code>INDISPONIBLE</code>).</li>
+                  <li><strong>Pas de paiement en ligne</strong> : évite les commissions bancaires et la complexité comptable ; règlement au comptoir.</li>
+                  <li><strong>Pas d'API WhatsApp payante</strong> : zéro abonnement mensuel, le client ouvre son récapitulatif pré-rempli sur WhatsApp.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="card">
+                <div class="metric-big">9 US</div>
+                <div class="metric-label">User Stories cadrées (US1 à US9)</div>
+              </div>
+              <div class="card">
+                <div class="metric-big">2 booléens</div>
+                <div class="metric-label"><code>actif</code> &amp; <code>disponible</code>, zéro calcul</div>
+              </div>
+              <div class="card">
+                <div class="metric-big">0 €/mois</div>
+                <div class="metric-label">De frais SMS ou API tierces</div>
+              </div>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Source : docs/04-specifications.md (Cas d'utilisation, Story Mapping &amp; Backlog)</span>
+            <span>Diapositive 4 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 5 — PARCOURS CLIENT & MAQUETTES 1A / 1B / 1C / 2
+             ================================================================ -->
+        <section class="slide" data-title="Parcours Client">
+          <header class="slide-head">
+            <div>
+              <span class="kicker">4. Maquettes &amp; UX Client</span>
+              <h2 class="slide-title"><span class="brush-underline">Parcours Client</span> responsive (1A, 1B, 1C &amp; 2)</h2>
+              <p class="lead">Des wireframes Figma aux composants React : un parcours adapté à chaque taille d'écran.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="grid-4">
+              <div class="card">
+                <h3>1A — Mobile</h3>
+                <p style="color:var(--brand-terracotta); font-weight:700; margin-bottom:6px;">390 × 844 px</p>
+                <p>Liste verticale des plats du jour + barre panier fixe en bas pour valider d'un pouce.</p>
+              </div>
+              <div class="card">
+                <h3>1B — Tablette</h3>
+                <p style="color:var(--brand-terracotta); font-weight:700; margin-bottom:6px;">834 × 1194 px</p>
+                <p>Grille 2 colonnes offrant un repérage immédiat du plat poisson et des plats indisponibles.</p>
+              </div>
+              <div class="card">
+                <h3>1C — PC</h3>
+                <p style="color:var(--brand-terracotta); font-weight:700; margin-bottom:6px;">1440 × 900 px</p>
+                <p>Grille de fiches à gauche + <strong>panneau panier &amp; formulaire sticky</strong> directement à droite.</p>
+              </div>
+              <div class="card terracotta">
+                <h3>2 — Validation</h3>
+                <p style="color:var(--brand-terracotta); font-weight:700; margin-bottom:6px;">/commander</p>
+                <p>Nom, téléphone, <strong>case RGPD</strong>, confirmation <code>#id</code> immédiate et bouton <strong>WhatsApp</strong>.</p>
+              </div>
+            </div>
+            <div class="card" style="display:grid; grid-template-columns:1.2fr 1fr; gap:16px; align-items:center;">
+              <div>
+                <h3>Détails d'une fiche repas &amp; discrétion admin</h3>
+                <ul class="clean">
+                  <li>Affiche photo, nom, prix en euros, description facultative et badges <strong>Allergènes</strong>.</li>
+                  <li>Un plat indisponible reste visible mais grisé avec bouton désactivé <code>INDISPONIBLE</code>.</li>
+                  <li>En-tête client clair : horaires <code>Commandes ouvertes : 09h00 - 12h30 • Fermeture à 14h00</code>.</li>
+                  <li>Pied de page discret : <code>Snack Ti' Payet • Accès gérant</code> vers <code>/admin/login</code>.</li>
+                </ul>
+              </div>
+              <div style="background:#F6EFE0; border:1px dashed var(--brand-green); border-radius:12px; padding:12px; font-size:0.82rem;">
+                <strong style="color:var(--brand-green);">Persistance panier client</strong><br>
+                Sauvegarde locale dans <code>localStorage</code> (<code>snack_payet_cart_v1</code>) pour garder le panier entre <code>/</code> et <code>/commander</code> sans imposer de compte client.
+              </div>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Sources : docs/06-maquette.md • ClientMenu.tsx • PlatCard.tsx • OrderForm.tsx</span>
+            <span>Diapositive 5 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 6 — ESPACE GÉRANT M. PAYET (3 / 4 / 4A / 5)
+             ================================================================ -->
+        <section class="slide" data-title="Espace Gérant">
+          <header class="slide-head">
+            <div>
+              <span class="kicker">5. Interface d'administration mobile-first</span>
+              <h2 class="slide-title"><span class="brush-underline">Espace Gérant</span> M. PAYET (3, 4, 4A &amp; 5)</h2>
+              <p class="lead">Tout est pensé pour être piloté rapidement depuis un smartphone en cuisine.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <h3>Vues 3 &amp; 4 — Connexion &amp; Mes Plats (<code>/admin</code>)</h3>
+                <ul class="clean">
+                  <li><strong>Connexion simple</strong> (<code>/admin/login</code>) protégée par session sécurisée.</li>
+                  <li>Réutilisation du visuel carte plat pour des repères immédiats.</li>
+                  <li>Bascule instantanée <strong><code>Actif / Pas actif</code></strong> (afficher/masquer le plat du jour).</li>
+                  <li>Bouton 1-clic <strong><code>Passer en INDISPONIBLE</code></strong> / <strong><code>Remettre DISPONIBLE</code></strong> sans rechargement de page.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Vue 4A — Fiche Repas (<code>/admin/plats/nouveau</code> &amp; <code>[id]</code>)</h3>
+                <ul class="clean">
+                  <li>Prise ou import de photo <strong>compressée côté navigateur à 640 px</strong> (aucun disque serveur requis).</li>
+                  <li>Saisie du nom, prix en euros, description facultative et sélection multi-allergènes.</li>
+                  <li><strong>Ajout d'un nouvel allergène à la volée</strong> (<code>POST /api/admin/allergenes</code>).</li>
+                  <li>Bouton <strong><code>Annuler</code></strong> explicite pour revenir à la liste sans enregistrer.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card green" style="display:flex; align-items:center; justify-content:space-between; gap:20px;">
+              <div>
+                <h3 style="color:#FDE68A;">Vue 5 — Suivi &amp; Traitement des Commandes (<code>/admin/commandes</code>)</h3>
+                <p style="color:#FCF8F0;">
+                  Commandes <code>en_attente</code> priorisées en tête • Lien <code>tel:</code> en 1 touche pour rappeler le client • Validation en 1 clic (<code>Valider la commande</code>) • Suppression définitive possible <strong>uniquement</strong> pour les commandes déjà validées (avec confirmation).
+                </p>
+              </div>
+              <span class="pill warn" style="white-space:nowrap;">100 % Mobile-First</span>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Composants : AdminPlatsManager.tsx • PlatForm.tsx • AdminCommandesManager.tsx</span>
+            <span>Diapositive 6 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 7 — SYSTÈME DE NOTIFICATION TEMPS RÉEL
+             ================================================================ -->
+        <section class="slide" data-title="Notifications Gérant">
+          <header class="slide-head">
+            <div>
+              <span class="kicker">6. Réactivité pendant le rush</span>
+              <h2 class="slide-title"><span class="brush-underline">Notifications temps réel</span> du gérant</h2>
+              <p class="lead">Être alerté dès qu'un client valide son panier, même en naviguant entre Mes Plats et Commandes.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="card" style="background:#FFFBEB; border-color:#FCD34D;">
+              <h3>Architecture <code>AdminOrdersProvider.tsx</code></h3>
+              <p>
+                Surveillance active sur l'ensemble des routes <code>/admin/**</code> : interrogation légère de
+                <code>GET /api/admin/commandes/notifications</code> toutes les <strong>5 secondes</strong> sans recharger la page.
+              </p>
+            </div>
+            <div class="grid-3">
+              <div class="card">
+                <h3>1. Alerte visuelle</h3>
+                <p>Toast cliquable en direct affichant client + montant + badge dynamique <code>Commandes (N)</code> et titre d'onglet mis à jour.</p>
+              </div>
+              <div class="card">
+                <h3>2. Carillon sonore</h3>
+                <p>Signal Web Audio généré directement par le navigateur (zéro fichier audio externe), activable/désactivable en 1 clic dans le bandeau.</p>
+              </div>
+              <div class="card">
+                <h3>3. Notification système</h3>
+                <p>Notification native du navigateur/téléphone sur autorisation du gérant, permettant d'être prévenu même onglet en arrière-plan.</p>
+              </div>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Sources : AdminOrdersProvider.tsx • AdminHeader.tsx • /api/admin/commandes/notifications</span>
+            <span>Diapositive 7 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 8 — IDENTITÉ VISUELLE CASE CRÉOLE & ÉPICES
+             ================================================================ -->
+        <section class="slide" data-title="Identité Visuelle">
+          <header class="slide-head">
+            <div>
+              <span class="kicker">7. Direction artistique &amp; Accessibilité</span>
+              <h2 class="slide-title">Identité <span class="brush-underline">« Case Créole &amp; Épices »</span></h2>
+              <p class="lead">Refléter l'authenticité réunionnaise tout en gardant une lecture claire et accessible.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="swatch-row">
+              <div class="swatch">
+                <div class="swatch-color" style="background:#FCF8F0;"></div>
+                <div class="swatch-name">Fond Crème</div>
+                <div class="swatch-hex">#FCF8F0</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#134E4A;"></div>
+                <div class="swatch-name">Vert Case Créole</div>
+                <div class="swatch-hex">#134E4A</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#C2410C;"></div>
+                <div class="swatch-name">Terracotta Piment</div>
+                <div class="swatch-hex">#C2410C</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#D97706;"></div>
+                <div class="swatch-name">Curcuma</div>
+                <div class="swatch-hex">#D97706</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#1F2937;"></div>
+                <div class="swatch-name">Encre Principale</div>
+                <div class="swatch-hex">#1F2937</div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Logo &amp; Typographie</h3>
+                <ul class="clean">
+                  <li>Blason vectoriel SVG <code>900×900</code> : marmite en fonte sur feu de bois, triple anneau créole, ruban <strong>SNACK TI' PAYET</strong> sans texte redondant à côté.</li>
+                  <li>Police <strong>Plus Jakarta Sans</strong> chargée via <code>next/font/google</code>.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Accessibilité &amp; Ergonomie</h3>
+                <ul class="clean">
+                  <li>Contrastes élevés sur fond crème, balises sémantiques et attributs <code>aria-label</code>.</li>
+                  <li>Contour focus clavier visible <code>:focus-visible</code> en Terracotta <code>2px</code>.</li>
+                  <li>Éléments inactifs ou épuisés obligatoirement grisés (<code>disabled</code>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Sources : app/src/app/globals.css • app/public/images/logo-snack-payet.svg</span>
+            <span>Diapositive 8 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 9 — ARCHITECTURE TECHNIQUE & BUDGET
+             ================================================================ -->
+        <section class="slide" data-title="Architecture Technique">
+          <header class="slide-head">
+            <div>
+              <span class="kicker tech">8. Stack &amp; Infrastructure</span>
+              <h2 class="slide-title"><span class="brush-underline">Architecture technique</span> &amp; Docker</h2>
+              <p class="lead">Une stack moderne unifiée TypeScript/PostgreSQL, déployable sur Vercel et conteneurisable.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="grid-4">
+              <div class="card">
+                <h3>Front &amp; App</h3>
+                <p><strong>Next.js 15.3</strong> (App Router), <strong>React 19</strong>, <strong>TypeScript</strong> (<code>strict: true</code>), <strong>Tailwind CSS v4</strong>.</p>
+              </div>
+              <div class="card">
+                <h3>Back &amp; Pool SQL</h3>
+                <p><strong>API Routes Node.js</strong>, driver officiel <code>pg</code> avec singleton <code>global.__snackPool</code> et requêtes paramétrées.</p>
+              </div>
+              <div class="card">
+                <h3>Base managée</h3>
+                <p><strong>PostgreSQL Neon</strong> serverless (SSL automatique, politique de branches <code>app/neon.ts</code>).</p>
+              </div>
+              <div class="card">
+                <h3>Cloud &amp; Docker</h3>
+                <p><strong>Vercel</strong> (<code>Root Directory = app</code>) + <code>Dockerfile</code> multi-stage <code>node:22-alpine</code> (<code>standalone</code>).</p>
+              </div>
+            </div>
+            <div class="card" style="background:#F6EFE0;">
+              <h3>Flux applicatif &amp; Respect du budget ≤ 400 €</h3>
+              <p style="margin-bottom:6px;">
+                <strong>Client / Gérant</strong> ➔ Pages Server &amp; Client (<code>/</code>, <code>/commander</code>, <code>/admin/**</code>) ➔ API Routes ➔ Couche métier (<code>lib/*.ts</code>) ➔ <strong>Neon PostgreSQL (SSL)</strong>.
+              </p>
+              <p>
+                <strong>Maîtrise des coûts</strong> : offre Neon gratuite au démarrage, zéro passerelle SMS/WhatsApp payante, photos compressées en Data URL (sans coût de stockage externe obligatoire au lancement) et <strong>portabilité Docker</strong> prête pour un VPS ou Cloud Run si besoin commercial.
+              </p>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Sources : app/package.json • docs/05-specs-techniques.md • app/Dockerfile</span>
+            <span>Diapositive 9 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 10 — BASE DE DONNÉES & API REST
+             ================================================================ -->
+        <section class="slide" data-title="Base de données & API">
+          <header class="slide-head">
+            <div>
+              <span class="kicker tech">9. Persistance &amp; Endpoints</span>
+              <h2 class="slide-title"><span class="brush-underline">Schéma PostgreSQL</span> &amp; Routes API</h2>
+              <p class="lead">6 tables relationnelles initialisées de façon idempotente et une API JSON validée.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="split-60-40">
+              <div>
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>Table PostgreSQL</th>
+                      <th>Rôle &amp; Intégrité métier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>plats</code></td><td>Nom, <code>prix_cents</code>, description, <code>photo_url</code>, booléens <code>actif</code> &amp; <code>disponible</code></td></tr>
+                    <tr><td><code>allergenes</code> &amp; <code>plat_allergenes</code></td><td>Liste de base (7) + ajout dynamique <code>ON CONFLICT</code>, liaison N–N</td></tr>
+                    <tr><td><code>commandes</code></td><td>Client, téléphone, <code>consentement_rgpd</code>, <code>statut</code> (<code>en_attente</code> / <code>validee</code>), total</td></tr>
+                    <tr><td><code>commande_lignes</code></td><td>Fige <code>nom_plat</code> &amp; <code>prix_unitaire_cents</code> à la commande (<code>ON DELETE SET NULL</code>)</td></tr>
+                    <tr><td><code>gerants</code></td><td>Identifiant unique et empreinte mot de passe <code>scrypt</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card">
+                <h3>API Routes (<code>app/src/app/api/</code>)</h3>
+                <ul class="clean">
+                  <li><code>GET /api/plats</code> : plats actifs triés par disponibilité.</li>
+                  <li><code>POST /api/commandes</code> : <strong>transaction SQL atomique</strong> vérifiant actif + disponible.</li>
+                  <li><code>POST /api/auth/login|logout</code> : gestion cookie gérant.</li>
+                  <li><code>/api/admin/plats/**</code> : CRUD plats &amp; bascules 1-clic.</li>
+                  <li><code>/api/admin/allergenes</code> : création sans doublon.</li>
+                  <li><code>/api/admin/commandes/**</code> : liste, polling <code>notifications</code>, validation &amp; suppression.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Sources : app/src/lib/db.ts • app/src/lib/queries.ts • app/src/app/api/**</span>
+            <span>Diapositive 10 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 11 — SÉCURITÉ, RGPD & QUALITÉ CODE
+             ================================================================ -->
+        <section class="slide" data-title="Sécurité & Qualité">
+          <header class="slide-head">
+            <div>
+              <span class="kicker tech">10. Protection des données &amp; Robustesse</span>
+              <h2 class="slide-title"><span class="brush-underline">Sécurité, RGPD</span> &amp; Qualité logicielle</h2>
+              <p class="lead">Défense en profondeur côté serveur, conformité client et outillage de vérification strict.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <h3>Authentification &amp; Contrôle d'accès</h3>
+                <ul class="clean">
+                  <li>Mots de passe hachés via <code>crypto.scryptSync</code> (sel 16 octets) + comparaison <code>crypto.timingSafeEqual</code>.</li>
+                  <li>Cookie <code>snack_payet_session</code> (<code>HttpOnly</code>, <code>SameSite=lax</code>, validité <strong>12 h</strong>) signé <strong>HMAC-SHA256</strong>.</li>
+                  <li>Protection double niveau : redirection serveur <code>getAdminSession()</code> + garde API <code>requireAdminApi()</code> (<code>HTTP 401</code>).</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>RGPD &amp; Garde-fous métier</h3>
+                <ul class="clean">
+                  <li>Requêtes SQL <strong>100 % paramétrées</strong> (<code>$1</code>, <code>$2</code>…) — zéro concaténation SQL.</li>
+                  <li>Consentement RGPD vérifié côté client et serveur (<code>HTTP 400</code> si absent).</li>
+                  <li>Protection suppression : <code>DELETE /api/admin/commandes/[id]</code> refuse une commande <code>en_attente</code> (<code>HTTP 409</code>).</li>
+                </ul>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="card" style="text-align:center;">
+                <div class="metric-big" style="color:#166534;">0 erreur</div>
+                <div class="metric-label"><code>npx tsc --noEmit</code> (strict)</div>
+              </div>
+              <div class="card" style="text-align:center;">
+                <div class="metric-big" style="color:#166534;">0 alerte</div>
+                <div class="metric-label"><code>npm run lint</code> (ESLint Next)</div>
+              </div>
+              <div class="card" style="text-align:center;">
+                <div class="metric-big" style="color:#166534;">12 / 12</div>
+                <div class="metric-label">Routes compilées (<code>npm run build</code>)</div>
+              </div>
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Sources : app/src/lib/auth.ts • app/src/lib/api-helpers.ts • vérifications locales</span>
+            <span>Diapositive 11 / 12</span>
+          </footer>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 12 — RECETTE 25/25 & PERSPECTIVES
+             ================================================================ -->
+        <section class="slide" data-title="Recette & Bilan">
+          <header class="slide-head">
+            <div>
+              <span class="kicker">11. Validation finale &amp; Suite du projet</span>
+              <h2 class="slide-title"><span class="brush-underline">Recette 25 / 25</span> &amp; Perspectives</h2>
+              <p class="lead">Ensemble des critères d'acceptation exécutés et validés sur base PostgreSQL réelle.</p>
+            </div>
+          </header>
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card green">
+                <h3 style="color:#FDE68A;">Bilan du cahier de recette (<code>07-cahier-de-recette.md</code>)</h3>
+                <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:10px;">
+                  <span class="metric-big">25 / 25</span>
+                  <span style="font-weight:700; color:#D1FAE5;">cas exécutés et marqués <strong>Validé / OK</strong></span>
+                </div>
+                <ul class="clean" style="color:#FCF8F0;">
+                  <li><strong>R-01 à R-10</strong> : affichage menu, indisponibilité, panier, RGPD, commande et lien <code>wa.me</code>.</li>
+                  <li><strong>R-11 à R-17</strong> : authentification gérant, création/édition de plat, ajout d'allergène, bascules 1-clic.</li>
+                  <li><strong>R-18 à R-25</strong> : polling 5 s, toast/son/notif navigateur, validation et refus <code>409</code> avant validation.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Déploiement &amp; Évolutions possibles</h3>
+                <ul class="clean">
+                  <li><strong>Production actuelle</strong> : <code>https://projet1-lilac.vercel.app</code> (Vercel + Neon).</li>
+                  <li><strong>Évolutions futures (Could)</strong> :
+                    <ul>
+                      <li>Créneau de <strong>précommande dès 08h00</strong> (besoin salarié <em>TECHER</em>) ;</li>
+                      <li>Mise en avant du <strong>surplus de ~18h00</strong> ;</li>
+                      <li>Stockage média dédié (<strong>Vercel Blob / Cloudinary / R2</strong>) si le catalogue s'étend.</li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="card amber" style="text-align:center;">
+              <strong>Merci pour votre attention !</strong> — Snack Ti' Payet : un outil sobre, rapide et fidèle aux besoins de terrain de M. PAYET.
+            </div>
+          </div>
+          <footer class="slide-foot">
+            <span>Source : docs/07-cahier-de-recette.md • Application prête pour démonstration</span>
+            <span>Diapositive 12 / 12</span>
+          </footer>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       Contrôleur léger du diaporama : navigation clavier, hash URL, mosaïque, PDF
+       ========================================================================== */
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const deckShell = document.getElementById("deckShell");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const btnOverview = document.getElementById("btnOverview");
+      const btnFullscreen = document.getElementById("btnFullscreen");
+      const btnPrint = document.getElementById("btnPrint");
+      const counterEl = document.getElementById("slideCounter");
+      const progressEl = document.getElementById("progressBar");
+      const miniLogoMount = document.getElementById("miniLogoMount");
+      const officialLogo = document.getElementById("officialLogoSvg");
+
+      // Clone le logo SVG officiel dans la barre supérieure pour garder un fichier 100 % autonome
+      if (miniLogoMount && officialLogo) {
+        const clone = officialLogo.cloneNode(true);
+        clone.removeAttribute("id");
+        miniLogoMount.appendChild(clone);
+      }
+
+      let currentIndex = 0;
+
+      function readHashIndex() {
+        const match = window.location.hash.match(/^#slide-(\d+)$/);
+        if (!match) return 0;
+        const parsed = parseInt(match[1], 10) - 1;
+        return Math.max(0, Math.min(slides.length - 1, parsed));
+      }
+
+      function render(index) {
+        currentIndex = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("active", i === currentIndex);
+          slide.classList.toggle("current-overview", i === currentIndex);
+        });
+        counterEl.textContent = (currentIndex + 1) + " / " + slides.length;
+        progressEl.style.width = (((currentIndex + 1) / slides.length) * 100).toFixed(2) + "%";
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = currentIndex === slides.length - 1;
+        history.replaceState(null, "", "#slide-" + (currentIndex + 1));
+      }
+
+      function toggleOverview(force) {
+        const nextState = typeof force === "boolean"
+          ? force
+          : !deckShell.classList.contains("overview-mode");
+        deckShell.classList.toggle("overview-mode", nextState);
+        btnOverview.textContent = nextState ? "Vue diapo (G)" : "Mosaïque (G)";
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      }
+
+      btnPrev.addEventListener("click", () => render(currentIndex - 1));
+      btnNext.addEventListener("click", () => render(currentIndex + 1));
+      btnOverview.addEventListener("click", () => toggleOverview());
+      btnFullscreen.addEventListener("click", toggleFullscreen);
+      btnPrint.addEventListener("click", () => {
+        toggleOverview(false);
+        window.print();
+      });
+
+      // Clic sur une vignette en mode mosaïque pour y accéder directement
+      slides.forEach((slide, idx) => {
+        slide.addEventListener("click", () => {
+          if (deckShell.classList.contains("overview-mode")) {
+            toggleOverview(false);
+            render(idx);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+        switch (event.key) {
+          case "ArrowRight":
+          case "PageDown":
+          case " ":
+            event.preventDefault();
+            toggleOverview(false);
+            render(currentIndex + 1);
+            break;
+          case "ArrowLeft":
+          case "PageUp":
+            event.preventDefault();
+            toggleOverview(false);
+            render(currentIndex - 1);
+            break;
+          case "Home":
+            event.preventDefault();
+            render(0);
+            break;
+          case "End":
+            event.preventDefault();
+            render(slides.length - 1);
+            break;
+          case "g":
+          case "G":
+            event.preventDefault();
+            toggleOverview();
+            break;
+          case "f":
+          case "F":
+            event.preventDefault();
+            toggleFullscreen();
+            break;
+          case "p":
+          case "P":
+            event.preventDefault();
+            toggleOverview(false);
+            window.print();
+            break;
+          case "Escape":
+            toggleOverview(false);
+            break;
+        }
+      });
+
+      render(readHashIndex());
+    })();
+  </script>
+</body>
+</html>
