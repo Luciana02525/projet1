@@ -9,11 +9,11 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-/** Métadonnées SEO, favicon et titre global du site Snack Traiteur M. PAYET. */
+/** Métadonnées SEO, favicon et titre global du site Snack Ti' Payet. */
 export const metadata: Metadata = {
-  title: "Snack Traiteur M. PAYET — Cuisine de La Réunion",
+  title: "Snack Ti' Payet — Cuisine de La Réunion",
   description:
-    "Commandez votre barquette de cuisine traditionnelle de La Réunion entre 10h00 et 11h00 chez Snack Traiteur M. PAYET.",
+    "Commandez votre barquette de cuisine traditionnelle de La Réunion entre 10h00 et 11h00 chez Snack Ti' Payet.",
   icons: {
     icon: "/images/logo-snack-payet.jpg",
   },

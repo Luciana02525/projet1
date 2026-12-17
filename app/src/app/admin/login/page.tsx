@@ -49,11 +49,11 @@ export default function AdminLoginPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo-snack-payet.jpg"
-              alt="Logo Snack Traiteur M. PAYET"
-              className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-amber-200/35"
+              alt="Logo Snack Ti' Payet"
+              className="h-11 w-11 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/50"
             />
             <h1 className="text-base font-bold text-white">
-              Espace Gérant — M. PAYET
+              Espace Gérant — Snack Ti&apos; Payet
             </h1>
           </div>
           <Link

@@ -94,8 +94,8 @@ export function OrderForm({
           Commande #{confirmedOrder.commande.id} envoyée
         </h2>
         <p className="mt-1 text-sm text-stone-600">
-          Merci {confirmedOrder.commande.nom_client} ! Retrait et paiement sur place au Snack
-          Traiteur M. PAYET le midi (fermeture à 14h00).
+          Merci {confirmedOrder.commande.nom_client} ! Retrait et paiement sur place chez Snack
+          Ti&apos; Payet le midi (fermeture à 14h00).
         </p>
 
         <div className="mt-4 rounded-xl border border-emerald-200 bg-white p-3 text-left text-xs text-stone-700">
@@ -258,7 +258,7 @@ export function OrderForm({
           />
           <span>
             J&apos;accepte que mon numéro soit utilisé uniquement pour suivre ma
-            commande chez Snack Traiteur M. PAYET (RGPD).
+            commande chez Snack Ti&apos; Payet (RGPD).
           </span>
         </label>
 

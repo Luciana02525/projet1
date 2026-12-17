@@ -35,7 +35,7 @@ export function buildWhatsAppUrl(params: {
   totalCents: number;
 }): string {
   const lines = [
-    `Bonjour Snack Traiteur M. PAYET,`,
+    `Bonjour Snack Ti' Payet,`,
     `Voici ma commande #${params.commandeId} :`,
     ...params.items.map(
       (item) =>

@@ -77,17 +77,17 @@ export function ClientMenu({ initialPlats }: ClientMenuProps) {
       {/* --- En-tête client (Agencement Option B : logo + titre à gauche, horaires en pilule à droite ; Palette Option A) --- */}
       <header className="border-b border-[#0F3F3C] bg-[#134E4A] text-[#FCF8F0] shadow-md">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          {/* Bloc identité : logo marmite créole + nom + spécialité réunionnaise */}
+          {/* Bloc identité : logo marmite créole agrandi pour la lisibilité + nom + spécialité réunionnaise */}
           <div className="flex items-center gap-3.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo-snack-payet.jpg"
-              alt="Logo Snack Traiteur M. PAYET"
-              className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-amber-200/40 shadow-sm sm:h-16 sm:w-16"
+              alt="Logo Snack Ti' Payet"
+              className="h-16 w-16 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/60 shadow-md sm:h-20 sm:w-20"
             />
             <div>
-              <h1 className="text-lg font-extrabold tracking-tight text-white sm:text-2xl">
-                Snack Traiteur M. PAYET
+              <h1 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                Snack Ti&apos; Payet
               </h1>
               <p className="text-xs font-medium text-amber-100/90 sm:text-sm">
                 Cuisine traditionnelle de La Réunion • Fait maison
@@ -185,13 +185,13 @@ export function ClientMenu({ initialPlats }: ClientMenuProps) {
       <footer className="pb-24 pt-2 text-center lg:border-t lg:border-[#E8DEC8] lg:bg-[#F5EFE2] lg:py-4">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
           <span className="text-[11px] text-stone-500">
-            Snack Traiteur M. PAYET • Cuisine traditionnelle de La Réunion (fermeture 14h00)
+            Snack Ti&apos; Payet • Cuisine traditionnelle de La Réunion (fermeture 14h00)
           </span>
           <Link
             href="/admin/login"
             className="text-[11px] text-stone-400 transition hover:text-stone-600"
           >
-            Snack Traiteur • Accès gérant
+            Snack Ti&apos; Payet • Accès gérant
           </Link>
         </div>
       </footer>
