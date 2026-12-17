@@ -4,7 +4,14 @@
  * pour les écritures multi-tables (plats + allergènes, commandes + lignes).
  */
 import { ensureDbReady } from "@/lib/db";
-import type { Allergene, Commande, CommandeLigne, Plat, StatutCommande } from "@/types/snack";
+import type {
+  Allergene,
+  Commande,
+  CommandeLigne,
+  PendingCommandeSummary,
+  Plat,
+  StatutCommande,
+} from "@/types/snack";
 
 interface PlatRow {
   id: number;
@@ -406,4 +413,68 @@ export async function updateCommandeStatut(
     [id, statut],
   );
   return (rowCount ?? 0) > 0;
+}
+
+/**
+ * Retourne un résumé léger des commandes `en_attente` (triées de la plus récente à la plus ancienne).
+ * Utilisé par le polling temps réel de l'espace gérant pour détecter rapidement les nouvelles commandes.
+ */
+export async function listPendingCommandesSummary(): Promise<PendingCommandeSummary[]> {
+  const pool = await ensureDbReady();
+  const { rows } = await pool.query<{
+    id: number;
+    nom_client: string;
+    total_cents: number;
+    created_at: string;
+    nb_articles: string;
+  }>(`
+    SELECT
+      c.id,
+      c.nom_client,
+      c.total_cents,
+      c.created_at,
+      COALESCE(SUM(cl.quantite), 0)::text AS nb_articles
+    FROM commandes c
+    LEFT JOIN commande_lignes cl ON cl.commande_id = c.id
+    WHERE c.statut = 'en_attente'
+    GROUP BY c.id
+    ORDER BY c.created_at DESC
+  `);
+
+  return rows.map((r) => ({
+    id: r.id,
+    nom_client: r.nom_client,
+    total_cents: r.total_cents,
+    created_at: new Date(r.created_at).toISOString(),
+    nb_articles: Number(r.nb_articles ?? 0),
+  }));
+}
+
+/**
+ * Supprime définitivement une commande déjà validée (`statut = 'validee'`).
+ * Refuse la suppression si la commande est encore en attente afin d'éviter toute perte avant service.
+ */
+export async function deleteValidatedCommande(
+  id: number,
+): Promise<"deleted" | "not_found" | "not_validated"> {
+  const pool = await ensureDbReady();
+  const { rows } = await pool.query<{ statut: StatutCommande }>(
+    "SELECT statut FROM commandes WHERE id = $1",
+    [id],
+  );
+
+  if (rows.length === 0) {
+    return "not_found";
+  }
+
+  if (rows[0].statut !== "validee") {
+    return "not_validated";
+  }
+
+  // La clé étrangère `ON DELETE CASCADE` supprime automatiquement les lignes dans `commande_lignes`.
+  const { rowCount } = await pool.query(
+    "DELETE FROM commandes WHERE id = $1 AND statut = 'validee'",
+    [id],
+  );
+  return (rowCount ?? 0) > 0 ? "deleted" : "not_found";
 }

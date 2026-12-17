@@ -191,7 +191,9 @@ Toutes les routes retournent du JSON. Les routes `/api/admin/**` sont protégée
 | `PATCH` | `/api/admin/plats/[id]` | Oui | Mode 1-clic : `{ actif?: boolean, disponible?: boolean }` (sans `nom`)<br/>Mode fiche complète : même payload que `POST` | Mode 1-clic : met à jour uniquement les booléens via `patchPlatFlags()`.<br/>Mode fiche complète : valide avec `validatePlatPayload()` et remplace les liaisons `plat_allergenes` en transaction.<br/>Retourne `200 { plat }`, `400`, `404`, `500`. |
 | `POST` | `/api/admin/allergenes` | Oui | `{ nom }` (`1..80` car.) | `INSERT ... ON CONFLICT (nom) DO UPDATE` pour éviter les doublons. Retourne `201 { allergene }`, `400`, `500`. |
 | `GET` | `/api/admin/commandes` | Oui | — | `200 { commandes: Commande[] }` (triées par `statut = 'en_attente'` d'abord puis les plus récentes). |
+| `GET` | `/api/admin/commandes/notifications` | Oui | — | `200 { pending: PendingCommandeSummary[] }` (polling léger toutes les 5 s pour les alertes sonores, toasts et notifications navigateur gérant). |
 | `PATCH` | `/api/admin/commandes/[id]` | Oui | `{ statut: "en_attente" \| "validee" }` | Met à jour le statut de la commande. Retourne `200 { ok: true, statut }`, `400`, `404`, `500`. |
+| `DELETE` | `/api/admin/commandes/[id]` | Oui | — | Supprime une commande **déjà validée** (`statut = 'validee'`). Retourne `200 { ok: true }`, `400`, `404` (introuvable), `409` (encore `en_attente`), `500`. |
 
 ---
 

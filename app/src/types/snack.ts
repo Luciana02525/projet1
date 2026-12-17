@@ -58,3 +58,12 @@ export interface Commande {
   created_at: string;
   lignes: CommandeLigne[];
 }
+
+/** Résumé léger d'une commande en attente utilisé pour les notifications gérant en temps réel. */
+export interface PendingCommandeSummary {
+  id: number;
+  nom_client: string;
+  total_cents: number;
+  created_at: string;
+  nb_articles: number;
+}
