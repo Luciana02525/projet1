@@ -77,13 +77,13 @@ export function ClientMenu({ initialPlats }: ClientMenuProps) {
       {/* --- En-tête client (Agencement Option B : logo + titre à gauche, horaires en pilule à droite ; Palette Option A) --- */}
       <header className="border-b border-[#0F3F3C] bg-[#134E4A] text-[#FCF8F0] shadow-md">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          {/* Bloc identité : logo marmite créole agrandi pour la lisibilité + nom + spécialité réunionnaise */}
-          <div className="flex items-center gap-3.5">
+          {/* Bloc identité : blason marmite créole recadré et agrandi (88px mobile / 104px PC) pour une lisibilité optimale */}
+          <div className="flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo-snack-payet.jpg"
               alt="Logo Snack Ti' Payet"
-              className="h-16 w-16 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/60 shadow-md sm:h-20 sm:w-20"
+              className="h-[88px] w-[88px] shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/65 shadow-md sm:h-[104px] sm:w-[104px]"
             />
             <div>
               <h1 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">

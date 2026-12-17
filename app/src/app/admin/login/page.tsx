@@ -46,11 +46,12 @@ export default function AdminLoginPage() {
       <header className="border-b border-[#0F3F3C] bg-[#134E4A] text-[#FCF8F0] shadow-md">
         <div className="mx-auto flex max-w-md items-center justify-between px-4 py-3.5">
           <div className="flex items-center gap-2.5">
+            {/* Logo blason agrandi à 56px sur la page de connexion gérant */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo-snack-payet.jpg"
               alt="Logo Snack Ti' Payet"
-              className="h-11 w-11 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/50"
+              className="h-14 w-14 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/55 shadow-sm"
             />
             <h1 className="text-base font-bold text-white">
               Espace Gérant — Snack Ti&apos; Payet

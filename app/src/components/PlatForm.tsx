@@ -142,11 +142,12 @@ export function PlatForm({ initialPlat, initialAllergenes }: PlatFormProps) {
               {isEdit ? "Modifier la fiche repas" : "Nouvelle fiche repas"}
             </h1>
           </div>
+          {/* Logo blason agrandi à 56px dans l'en-tête du formulaire repas */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/logo-snack-payet.jpg"
             alt="Logo Snack Ti' Payet"
-            className="h-11 w-11 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/50"
+            className="h-14 w-14 shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/55 shadow-sm"
           />
         </div>
       </header>
