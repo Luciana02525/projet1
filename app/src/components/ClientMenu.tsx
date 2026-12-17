@@ -88,15 +88,12 @@ export function ClientMenu({ initialPlats }: ClientMenuProps) {
               alt="Logo Snack Ti' Payet"
               className="h-[96px] w-[96px] shrink-0 rounded-full bg-[#FCF8F0] object-cover ring-2 ring-amber-200/70 shadow-md sm:h-[124px] sm:w-[124px]"
             />
-            <p className="text-sm font-semibold text-amber-100/95 sm:text-base">
-              Cuisine traditionnelle de La Réunion • Fait maison
-            </p>
           </div>
 
           {/* Pilule horaire à droite sur ordinateur / en dessous sur mobile */}
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-amber-200/25 bg-[#0F3F3C] px-3.5 py-2 text-xs font-semibold text-amber-100 shadow-sm sm:text-sm">
             <Clock className="h-4 w-4 shrink-0 text-amber-300" />
-            <span>Commandes du midi : 10h00 - 11h00 • Fermeture à 14h00</span>
+            <span>Commandes ouvertes : 09h00 - 12h30 • Fermeture à 14h00</span>
           </div>
         </div>
       </header>
